@@ -1,0 +1,1249 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Niemiecki Rozdział 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one study column (max 760px) — sticky progress header, lesson path on home, full-focus quiz card. Orange marks verb endings, as in the textbook. */
+:root{
+  --bg:#EDF1F8; --surface:#FFFFFF; --surface-2:#F4F6FB; --ink:#132038; --muted:#58648A; --line:#D7DEEB;
+  --accent:#2350C8; --accent-ink:#FFFFFF; --accent-soft:#E2E9FB;
+  --end:#D4520A; --end-soft:#FCE9DA; --verb:#C42339;
+  --ok:#157F47; --ok-soft:#DDF2E6; --bad:#C42339; --bad-soft:#FAE1E5; --gold:#B87D00;
+  --f-display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0D1221; --surface:#151C30; --surface-2:#1B2440; --ink:#E5EAF6; --muted:#97A3C2;
+  --line:#2A3553; --accent:#7D9DFF; --accent-ink:#0D1221; --accent-soft:#213059;
+  --end:#FF8C45; --end-soft:#3A2618; --verb:#FF6E82;
+  --ok:#4CD58B; --ok-soft:#163625; --bad:#FF6E82; --bad-soft:#3C1B24; --gold:#F3C04B; color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#0D1221; --surface:#151C30; --surface-2:#1B2440; --ink:#E5EAF6; --muted:#97A3C2;
+  --line:#2A3553; --accent:#7D9DFF; --accent-ink:#0D1221; --accent-soft:#213059;
+  --end:#FF8C45; --end-soft:#3A2618; --verb:#FF6E82;
+  --ok:#4CD58B; --ok-soft:#163625; --bad:#FF6E82; --bad-soft:#3C1B24; --gold:#F3C04B; color-scheme:dark; }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+h1,h2,h3{font-family:var(--f-display);line-height:1.1;text-wrap:balance;margin:0;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.muted{color:var(--muted)}
+.end{color:var(--end);font-weight:700}
+.verb{color:var(--verb);font-weight:700}
+.mono{font-family:var(--f-mono)}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:12px}
+.brand{font-family:var(--f-display);font-weight:800;font-size:19px;background:none;border:0;padding:0;display:flex;align-items:center;gap:8px}
+.brand .flag{display:inline-grid;grid-template-rows:repeat(3,4px);width:22px;border-radius:3px;overflow:hidden}
+.brand .flag i:nth-child(1){background:#1a1a1a}.brand .flag i:nth-child(2){background:#DD0000}.brand .flag i:nth-child(3){background:#FFCE00}
+.top-in .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+
+main{max-width:760px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* buttons */
+.btn{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 18px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .08s, background .15s}
+.btn:hover{background:var(--surface-2)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--muted)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* home */
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:14px}
+.hero h1{font-size:clamp(28px,6vw,40px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{margin:0;max-width:60ch}
+.bar{height:10px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.sect-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:30px 0 12px}
+.sect-h h2{font-size:22px}
+.lessons{display:grid;gap:10px}
+.lrow{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:14px 16px;width:100%}
+.lrow:hover{border-color:var(--accent)}
+.lnum{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:20px;background:var(--surface-2);color:var(--muted)}
+.lrow.done .lnum{background:var(--ok-soft);color:var(--ok)}
+.lrow.next .lnum{background:var(--accent);color:var(--accent-ink)}
+.lrow h3{font-size:17px;font-weight:700}
+.lrow .lsub{font-size:14px;color:var(--muted);min-width:0}
+.lmeta{font-size:13px;color:var(--muted);text-align:right;white-space:nowrap}
+.stars{color:var(--gold);letter-spacing:1px;font-size:15px}
+.stars .off{color:var(--line)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mode{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:18px;text-align:left;display:grid;gap:6px;width:100%}
+.mode:hover{border-color:var(--accent)}
+.mode h3{font-size:19px}
+.mode p{margin:0;font-size:15px;color:var(--muted)}
+.mode.endless{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.mode.endless p{color:var(--bg);opacity:.75}
+.mode .big{font-family:var(--f-display);font-weight:800;font-size:28px;font-variant-numeric:tabular-nums}
+
+/* slides */
+.slide-wrap{display:grid;gap:16px}
+.crumbs{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.dots{display:flex;gap:6px;flex:1}
+.dots i{height:6px;flex:1;border-radius:9px;background:var(--line)}
+.dots i.on{background:var(--accent)}
+.slide{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:14px;min-width:0}
+.slide h2{font-size:clamp(24px,5vw,30px);font-weight:800}
+.slide p{margin:0;max-width:64ch}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.note{background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:15px}
+.warn{background:var(--end-soft);border-radius:12px;padding:12px 14px;font-size:15px}
+.de{font-family:var(--f-display);font-weight:700}
+[data-say]{cursor:pointer}
+.sayable{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0;text-align:left}
+.sayable svg{width:16px;height:16px;color:var(--muted);flex:none}
+.tbl-wrap{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:16px}
+table.t th,table.t td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t thead th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700}
+table.t tr[data-say]:hover td,table.t tr[data-say]:hover th{background:var(--surface-2)}
+table.conj th{width:42%;color:var(--muted);font-weight:400}
+table.conj td{font-family:var(--f-mono);font-size:19px}
+.pos td{font-family:var(--f-display);font-weight:700}
+.pos .p1{color:var(--ink)} .pos .p2{color:var(--verb)} .pos .p3{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-weight:700;font-size:15px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.box{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:6px;background:var(--surface-2);min-width:0}
+.box h3{font-size:16px}
+.box ul{margin:0;padding-left:18px}
+.dialog{display:grid;gap:8px}
+.bubble{max-width:85%;padding:10px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
+.bubble.r{justify-self:end;background:var(--accent-soft);border-color:transparent}
+.bubble small{display:block;color:var(--muted);font-size:13px}
+.hourw{display:grid;gap:10px}
+.hourw input[type=range]{width:100%;accent-color:var(--accent)}
+.hourout{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.clock{font-family:var(--f-mono);font-size:22px;font-weight:700;color:var(--muted)}
+.big-de{font-family:var(--f-display);font-weight:800;font-size:clamp(26px,6vw,36px);border:0;background:none;padding:0;color:var(--accent)}
+.flip{border:1.5px dashed var(--line);border-radius:12px;background:var(--surface);padding:10px 14px;text-align:left;min-height:64px}
+.flip b{display:block;font-family:var(--f-display);font-size:18px}
+.flip span{color:var(--muted);font-size:14px}
+.flip.open{border-style:solid;border-color:var(--ok);background:var(--ok-soft)}
+.flip.open span{color:var(--ok);font-weight:700;font-size:18px;font-family:var(--f-display)}
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.scale{display:grid;gap:4px}
+.scale button{display:grid;grid-template-columns:1fr auto;gap:10px;border:0;border-radius:8px;padding:8px 12px;text-align:left;color:var(--ink)}
+.livein{display:grid;gap:8px}
+.livein input{font:inherit;font-size:18px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);width:100%;max-width:280px}
+.liveout{font-family:var(--f-display);font-size:26px;font-weight:800}
+.place{display:grid;gap:4px;border-radius:14px;padding:14px;border:1px solid var(--line);background:var(--surface-2)}
+.place .g{font-family:var(--f-display);font-weight:800;font-size:22px;color:var(--accent)}
+.numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.numc{display:grid;gap:2px;border:1.5px solid var(--line);background:var(--surface-2);border-radius:12px;padding:10px;text-align:left}
+.numc .mono{font-size:22px;font-weight:700;color:var(--accent)}
+.notecard{font-family:var(--f-body);font-weight:400;font-size:17px;line-height:1.55;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:12px;color:var(--ink)}
+.formg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.formg label{display:grid;gap:4px;font-size:14px;color:var(--muted);font-weight:700;min-width:0}
+.formg input,.formg select{font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;width:100%}
+.slide-nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+
+/* quiz */
+.quiz{display:grid;gap:14px}
+.qtop{display:flex;align-items:center;gap:12px}
+.qtop .bar{flex:1}
+.iconbtn{border:0;background:none;padding:6px;border-radius:8px;color:var(--muted);display:grid;place-items:center}
+.iconbtn:hover{background:var(--surface-2)}
+.iconbtn svg{width:22px;height:22px}
+.lives{display:flex;gap:2px;color:var(--bad)}
+.lives svg{width:22px;height:22px}
+.lives .lost{color:var(--line)}
+.score{font-family:var(--f-display);font-weight:800;font-size:20px;font-variant-numeric:tabular-nums}
+.streak{font-size:14px;font-weight:700;color:var(--end);display:flex;align-items:center;gap:4px}
+.streak svg{width:16px;height:16px}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:14px;min-width:0}
+.qtag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.qprompt{margin:0;color:var(--muted)}
+.qmain{font-family:var(--f-display);font-weight:700;font-size:clamp(22px,5vw,28px);line-height:1.25;overflow-wrap:anywhere}
+.qmain .sub{font-family:var(--f-body);font-weight:400;font-size:17px;color:var(--muted)}
+.qmain .pl{font-family:var(--f-body);font-weight:700}
+.gap{display:inline-block;min-width:2.6em;border-bottom:3px solid var(--accent);color:var(--accent);text-align:center}
+.hint{font-size:14px;color:var(--muted)}
+.opts{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:560px){.opts.two{grid-template-columns:1fr 1fr}}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:13px 14px;font-size:18px;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt kbd{font-family:var(--f-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px;flex:none}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.opt[disabled]{cursor:default}
+.gapline{font-family:var(--f-display);font-weight:700;font-size:clamp(21px,5vw,27px);line-height:1.6;overflow-wrap:anywhere}
+.gapline input,.typein{font:inherit;font-family:var(--f-display);color:var(--accent);background:var(--accent-soft);border:0;border-bottom:3px solid var(--accent);border-radius:8px 8px 0 0;padding:2px 8px;width:7.5em;max-width:100%}
+.typein{width:100%;font-size:22px;padding:8px 12px}
+.gapline input.ok,.typein.ok{color:var(--ok);background:var(--ok-soft);border-color:var(--ok)}
+.gapline input.bad,.typein.bad{color:var(--bad);background:var(--bad-soft);border-color:var(--bad)}
+.umls{display:flex;gap:6px;flex-wrap:wrap}
+.umls button{border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:4px 12px;font-family:var(--f-mono);font-weight:700}
+.answer-line{min-height:58px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.answer-line.ok{border-color:var(--ok);border-style:solid;background:var(--ok-soft)}
+.answer-line.bad{border-color:var(--bad);border-style:solid;background:var(--bad-soft)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:46px}
+.tile{border:2px solid var(--line);border-bottom-width:4px;background:var(--surface);border-radius:10px;padding:7px 12px;font-family:var(--f-display);font-weight:700;font-size:19px}
+.tile.used{visibility:hidden}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match .col{display:grid;gap:8px;align-content:start;min-width:0}
+.mitem{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 12px;text-align:left;font-weight:700;min-height:52px;overflow-wrap:anywhere}
+.mitem.de{font-family:var(--f-display)}
+.mitem.sel{border-color:var(--accent);background:var(--accent-soft)}
+.mitem.done{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);opacity:.7}
+.mitem.shake{border-color:var(--bad);background:var(--bad-soft);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+[hidden]{display:none!important}
+.fb{border-radius:16px;padding:16px 18px;display:grid;gap:8px;border:2px solid}
+.fb.ok{background:var(--ok-soft);border-color:var(--ok)}
+.fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+.fb h3{font-size:20px}
+.fb.ok h3{color:var(--ok)} .fb.bad h3{color:var(--bad)}
+.fb .exp{font-size:16px}
+.fb .corr{font-family:var(--f-display);font-weight:700;font-size:19px}
+.qactions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.qactions .btn{min-width:150px}
+
+/* results */
+.res{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;display:grid;gap:16px;text-align:center;justify-items:center}
+.res .pct{font-family:var(--f-display);font-weight:800;font-size:64px;line-height:1;font-variant-numeric:tabular-nums}
+.res .stars{font-size:34px}
+.mist{display:grid;gap:8px;text-align:left;width:100%}
+.mist .m{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--surface-2);font-size:15px;min-width:0;overflow-wrap:anywhere}
+.mist .m b{color:var(--ok)}
+.cheat{display:grid;gap:14px}
+.cheat .slide{gap:10px}
+@media (max-width:480px){
+  .slide,.qcard,.hero{padding:18px}
+  .lrow{grid-template-columns:38px 1fr;gap:12px}
+  .lnum{width:38px;height:38px;font-size:17px}
+  .lmeta{grid-column:2;text-align:left}
+  .qactions .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <button class="brand" id="homeBtn" aria-label="Strona główna"><span class="flag" aria-hidden="true"><i></i><i></i><i></i></span>Deutsch&nbsp;1</button>
+  <span class="sp"></span>
+  <span class="pill" id="xpPill" title="Zdobyte punkty XP">0 XP</span>
+</div></header>
+<main id="app"></main>
+
+<script>
+/* ================= utilities ================= */
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const app = $('#app');
+const rnd = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { const b=[...a]; for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]];} return b; };
+const sample = (a,n) => shuffle(a).slice(0,n);
+const uniq = a => [...new Set(a)];
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const ICON = {
+  speak:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.5 1.1 4.3 2.4.8-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>',
+  close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  flame:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2s5 4.5 5 10a5 5 0 0 1-10 0c0-2.2 1.2-3.8 1.2-3.8S9 11 10.5 11C10.5 6.5 12 2 12 2z"/></svg>'
+};
+function sayBtn(text, label){ return `<button class="sayable" data-say="${esc(text)}">${ICON.speak}<span>${label ?? esc(text)}</span></button>`; }
+
+/* text-to-speech (optional; silently skipped when unavailable) */
+let deVoice=null;
+function loadVoices(){ try{ const v=speechSynthesis.getVoices(); deVoice = v.find(x=>/^de(-|_)DE/i.test(x.lang)) || v.find(x=>/^de/i.test(x.lang)) || null; }catch(e){} }
+try{ if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; } }catch(e){}
+function say(t){ try{ if(!('speechSynthesis' in window)) return; const u=new SpeechSynthesisUtterance(t.replace(/…/g,'').replace(/_/g,' Unterstrich ')); u.lang='de-DE'; if(deVoice) u.voice=deVoice; u.rate=.9; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
+document.addEventListener('click', e=>{ const b=e.target.closest('[data-say]'); if(b) say(b.dataset.say); });
+
+/* storage (per-browser convenience only) */
+const KEY='deutsch1-progress-v1';
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+let store = Object.assign({lessons:{}, xp:0, endlessBest:0, endlessStreak:0, testBest:0}, load());
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} updXP(); }
+function updXP(){ $('#xpPill').textContent = store.xp + ' XP'; }
+
+/* answer normalisation */
+function norm(s){ return String(s).toLowerCase().replace(/ß/g,'ss').replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/[’‘`´]/g,"'").replace(/[.!?,;:"„”…]/g,'').replace(/\s+/g,' ').trim(); }
+function loose(s){ return norm(s).replace(/ae/g,'a').replace(/oe/g,'o').replace(/ue/g,'u'); }
+function checkTyped(input, answers){
+  const n=norm(input); if(!n) return {ok:false};
+  for(const a of answers){ if(norm(a)===n){ const exact = input.trim().replace(/[.!?]$/,'') === a.replace(/[.!?]$/,''); return {ok:true, note: exact? '' : `Zapis wzorcowy: <b>${esc(a)}</b>`}; } }
+  for(const a of answers){ if(loose(a)===loose(input)) return {ok:true, note:`Prawie idealnie — pamiętaj o umlaucie: <b>${esc(a)}</b>`}; }
+  return {ok:false};
+}
+
+/* ================= content data ================= */
+const VERBS = {
+  wohnen:{pl:'mieszkać', f:['wohne','wohnst','wohnt'], stem:'wohn'},
+  kommen:{pl:'pochodzić, przychodzić', f:['komme','kommst','kommt'], stem:'komm'},
+  fragen:{pl:'pytać', f:['frage','fragst','fragt'], stem:'frag'},
+  heißen:{pl:'nazywać się', f:['heiße','heißt','heißt'], stem:'heiß'},
+  machen:{pl:'robić', f:['mache','machst','macht'], stem:'mach'},
+  sein:{pl:'być', f:['bin','bist','ist'], irr:true}
+};
+const PIDX = {ich:0, du:1, er:2, sie:2, es:2};
+const PRON = [ {de:'ich',pl:'ja'},{de:'du',pl:'ty'},{de:'er',pl:'on'},{de:'sie',pl:'ona'},{de:'es',pl:'ono'} ];
+const PEOPLE = [
+  {n:'Mia',g:'sie',why:'Mia to dziewczyna → sie'},{n:'Jonas',g:'er',why:'Jonas to chłopak → er'},
+  {n:'Liam',g:'er',why:'Liam to chłopak → er'},{n:'Emilia',g:'sie',why:'Emilia to dziewczyna → sie'},
+  {n:'Das Baby',g:'es',why:'das Baby jest rodzaju nijakiego (das) → es'},
+  {n:'Das Mädchen',g:'es',why:'das Mädchen jest gramatycznie nijakie (das), choć to dziewczyna → es'},
+  {n:'Oma Elke',g:'sie',why:'Oma Elke to kobieta → sie'},{n:'Mein Papa',g:'er',why:'der Papa → er'},
+  {n:'Meine Mama',g:'sie',why:'die Mama → sie'},{n:'Herr Ludwig',g:'er',why:'Herr = pan → er'},
+  {n:'Frau Peters',g:'sie',why:'Frau = pani → sie'},{n:'Sophie',g:'sie',why:'Sophie to dziewczyna → sie'},
+  {n:'Philip',g:'er',why:'Philip to chłopak → er'}
+];
+const CITIES = ['Berlin','Hamburg','Wien','Dresden','Luzern','München','Vaduz'];
+const LANDS_PLAIN = ['Polen','Deutschland','Österreich','Italien','Frankreich','Tschechien','Liechtenstein'];
+const FIRSTNAMES = ['Mia','Jonas','Laura','Jan','Marie','Anton','Lena','Paul'];
+const COUNTRIES = [
+  {de:'Deutschland',pl:'Niemcy'},{de:'Großbritannien',pl:'Wielka Brytania'},{de:'die Niederlande',pl:'Holandia (Niderlandy)',aus:'aus den Niederlanden'},
+  {de:'Österreich',pl:'Austria'},{de:'die Schweiz',pl:'Szwajcaria',aus:'aus der Schweiz'},{de:'Polen',pl:'Polska'},
+  {de:'Frankreich',pl:'Francja'},{de:'Italien',pl:'Włochy'},{de:'die Ukraine',pl:'Ukraina',aus:'aus der Ukraine'},
+  {de:'Tschechien',pl:'Czechy'},{de:'die Slowakei',pl:'Słowacja',aus:'aus der Slowakei'},{de:'die Türkei',pl:'Turcja',aus:'aus der Türkei'},
+  {de:'die USA',pl:'USA',aus:'aus den USA'}
+];
+const NOUNS = [
+  {de:'Papa',g:'der',k:'p'},{de:'Mama',g:'die',k:'p'},{de:'Oma',g:'die',k:'p'},{de:'Freund',g:'der',k:'p'},
+  {de:'Freundin',g:'die',k:'p'},{de:'Bro',g:'der',k:'p'},{de:'Mädchen',g:'das',k:'p'},
+  {de:'Name',g:'der',k:'t'},{de:'Profil',g:'das',k:'t'},{de:'Handynummer',g:'die',k:'t'},{de:'Telefonnummer',g:'die',k:'t'}
+];
+const GNAMES = [
+  {n:'Anton',pl:'Antona'},{n:'Emma',pl:'Emmy'},{n:'Lena',pl:'Leny'},{n:'Paul',pl:'Paula'},{n:'Mia',pl:'Mii'},{n:'Jan',pl:'Jana'},
+  {n:'Elias',pl:'Eliasa'},{n:'Thomas',pl:'Thomasa'},{n:'Max',pl:'Maxa'},{n:'Lorenz',pl:'Lorenza'},{n:'Moritz',pl:'Moritza'},
+  {n:'Felix',pl:'Felixa'},{n:'Jonas',pl:'Jonasa'},{n:'Sophie',pl:'Sophie'},{n:'Liam',pl:'Liama'}
+];
+const GNOUNS = [ {de:'Freundin',pl:'dziewczyna'},{de:'Freund',pl:'chłopak'},{de:'Mama',pl:'mama'},{de:'Papa',pl:'tata'},{de:'Profil',pl:'profil'},{de:'Blog',pl:'blog'},{de:'Oma',pl:'babcia'} ];
+const genOf = n => /(s|x|z|tz|ß)$/.test(n) ? n+"'" : n+'s';
+
+const VOCAB = {
+  begr:[['Guten Morgen!','Dzień dobry! (rano)'],['Guten Tag!','Dzień dobry! (w ciągu dnia)'],['Guten Abend!','Dobry wieczór!'],['Grüß dich!','Cześć! (powitanie, „pozdrawiam cię”)'],['Hallo!','Cześć! / Halo!'],['Freut mich!','Miło mi!'],['Freut mich auch.','Mnie również.']],
+  verab:[['Auf Wiedersehen!','Do widzenia!'],['Gute Nacht!','Dobranoc!'],['Bis bald!','Do zobaczenia wkrótce!'],["Mach's gut!",'Trzymaj się!'],['Tschüss!','Cześć! (na pożegnanie)']],
+  bekannt:[['Wie heißt du?','Jak się nazywasz?'],['Wer bist du?','Kim jesteś?'],['Wer ist das?','Kto to jest?'],['Das ist …','To jest …'],['Wie ist dein Name?','Jakie jest twoje imię?'],['die Frau','pani'],['der Herr','pan'],['der Name','imię, nazwisko'],['Ich heiße …','Nazywam się …']],
+  hoefl:[['Bitte.','Proszę.'],['Bitte schön.','Proszę bardzo.'],['Gern!','Nie ma za co.'],['Kein Ding.','Nie ma sprawy. (pot.)'],['Danke.','Dziękuję.'],['Danke schön.','Pięknie dziękuję.'],['Vielen Dank!','Wielkie dzięki!']],
+  info:[['jetzt','teraz'],['Keine Ahnung.','Nie mam pojęcia.'],['Woher kommst du?','Skąd pochodzisz?'],['machen','robić'],['Was machst du?','Co robisz?'],['fragen','pytać'],['Ich frage einfach.','Po prostu zapytam.'],['Wie alt bist du?','Ile masz lat?'],['Ich bin 15 Jahre alt.','Mam 15 lat.'],['wohnen','mieszkać'],['kommen','pochodzić, przychodzić'],['heißen','nazywać się'],['sein','być']],
+  wohl:[["Wie geht's?",'Co słychać?'],['Wie geht es dir?','Co u ciebie słychać?'],['Wie geht es Ihnen?','Co u pani / pana słychać?'],['prima','wspaniale'],['ganz gut','całkiem dobrze'],['gut','dobrze'],['nicht schlecht','nieźle'],['nicht gut','niedobrze'],['schlecht','źle'],['sehr schlecht','bardzo źle'],['So lala.','Tak sobie.'],['Es geht.','Jakoś leci.']],
+  fam:[['der Bro','ziomek, bliski przyjaciel'],['der Freund','przyjaciel, chłopak'],['die Freundin','przyjaciółka, dziewczyna'],['die Mama','mama'],['das Mädchen','dziewczyna, dziewczynka'],['mein Lieber','mój drogi'],['der Papa','tata'],['die Oma','babcia']],
+  online:[['die Handynummer','numer komórki'],['die Telefonnummer','numer telefonu'],['das at','„et”, małpka (@)'],['der Bindestrich','kreska (-)'],['die Social Media','media społecznościowe'],['das Profil','profil'],['der Punkt','kropka (.)'],['der Unterstrich','podkreślenie (_)']],
+  probl:[['Entschuldigung.','Przepraszam.'],['Ich höre nicht.','Nie słyszę.'],['Ich verstehe nicht.','Nie rozumiem.'],['Wie bitte?','Co proszę?'],['Buchstabiere bitte.','Przeliteruj, proszę.']],
+  countries: COUNTRIES.map(c=>[c.de,c.pl])
+};
+
+const SITUATIONS = {
+  l1:[
+    ['Jest 8:00 rano. Witasz nauczycielkę, panią Peters.','Guten Morgen, Frau Peters!',['Gute Nacht, Frau Peters!','Hallo, Peters!','Tschüss, Frau Peters!'],'Rano (do ok. 10:00) mówimy <b>Guten Morgen</b>, a do dorosłych zwracamy się <b>Frau / Herr</b> + nazwisko.'],
+    ['Jest 14:00. Witasz sąsiada, pana Ludwiga.','Guten Tag, Herr Ludwig!',['Guten Morgen, Herr Ludwig!','Grüß dich, Ludwig!','Gute Nacht, Herr Ludwig!'],'W ciągu dnia (od ok. 10:00): <b>Guten Tag</b>. Pan = <b>Herr</b>.'],
+    ['Jest 19:30. Wchodzisz do restauracji.','Guten Abend!',['Gute Nacht!','Guten Morgen!','Tschüss!'],'Wieczorem witamy się: <b>Guten Abend!</b> „Gute Nacht” mówi się tylko na pożegnanie przed snem.'],
+    ['Idziesz spać. Co mówisz rodzicom?','Gute Nacht!',['Guten Abend!','Guten Tag!','Grüß dich!'],'<b>Gute Nacht!</b> = Dobranoc!'],
+    ['Spotykasz kumpla na przerwie.','Grüß dich!',['Auf Wiedersehen!','Gute Nacht!','Guten Abend, Herr Philip!'],'Do kolegów: <b>Hallo! / Hi! / Hey! / Grüß dich!</b>'],
+    ['Żegnasz się z panią dyrektor.','Auf Wiedersehen!',['Tschüss, Bro!','Hau rein!','Grüß dich!'],'Oficjalnie żegnamy się: <b>Auf Wiedersehen!</b>'],
+    ['Żegnasz przyjaciółkę – zobaczycie się za dwa dni.','Bis bald!',['Guten Tag!','Freut mich!','Wie bitte?'],'<b>Bis bald!</b> = Do zobaczenia wkrótce!'],
+    ['Ktoś mówi do ciebie: „Danke schön!”','Bitte schön!',['Danke!','Tschüss!','Entschuldigung!'],'Na „Danke” odpowiadamy <b>Bitte! / Bitte schön! / Gern!</b>'],
+    ['Nowa koleżanka mówi: „Ich heiße Mia.”','Freut mich!',['Keine Ahnung.','Gute Nacht!','Bitte.'],'<b>Freut mich!</b> = Miło mi!'],
+    ['Mia mówi: „Freut mich!”','Freut mich auch.',['Danke auch.','Ich heiße auch.','Wie bitte?'],'<b>Freut mich auch.</b> = Mnie również.'],
+    ['Pokazujesz koledze zdjęcie taty.','Das ist mein Papa.',['Das ist meine Papa.','Ich bin Papa.','Wer ist das?'],'<b>Das ist …</b> = To jest … ; der Papa → <b>mein</b> Papa.'],
+    ['Pytasz nowego kolegę o imię.','Wie heißt du?',['Wie alt bist du?','Wer ist das?','Wie geht es Ihnen?'],'<b>Wie heißt du?</b> = Jak się nazywasz?'],
+    ['Kolega mówi „Danke!” za drobną pomoc. Odpowiadasz luźno.','Kein Ding.',['Keine Ahnung.','Gute Nacht.','Freut mich auch.'],'<b>Kein Ding.</b> = Nie ma sprawy (potocznie).']
+  ],
+  l7:[
+    ['Nie dosłyszałeś, co powiedziała nauczycielka.','Wie bitte?',["Wie geht's?",'Wer bist du?','Bis bald!'],'<b>Wie bitte?</b> = Co proszę?'],
+    ['Nie rozumiesz pytania.','Ich verstehe nicht.',['Ich frage einfach.','Keine Ahnung.','Kein Ding.'],'<b>Ich verstehe nicht.</b> = Nie rozumiem.'],
+    ['Rozmówca mówi bardzo cicho.','Ich höre nicht.',['Ich frage einfach.','Freut mich.','Gern!'],'<b>Ich höre nicht.</b> = Nie słyszę.'],
+    ['Nie wiesz, jak zapisać czyjeś nazwisko.','Buchstabiere bitte.',['Wie alt bist du?','Danke schön.',"Mach's gut!"],'<b>Buchstabiere bitte.</b> = Przeliteruj, proszę.'],
+    ['Ktoś pyta cię o coś, czego nie wiesz.','Keine Ahnung.',['Kein Ding.','Gern!','Freut mich!'],'<b>Keine Ahnung.</b> = Nie mam pojęcia.'],
+    ['Pytasz panią Schmidt, jak się czuje.','Wie geht es Ihnen?',['Wie geht es dir?','Wie heißt du?','Wie alt bist du?'],'Do pani/pana: <b>Wie geht es Ihnen?</b>'],
+    ['Pytasz kolegę Philipa, jak się czuje.','Wie geht es dir?',['Wie geht es Ihnen?','Wie ist dein Name?','Wo wohnst du?'],'Do kolegi: <b>Wie geht es dir?</b> albo krótko <b>Wie geht\'s?</b>'],
+    ['Czujesz się świetnie. Ktoś pyta „Wie geht\'s?”','Super, danke!',['Sehr schlecht.','So lala.','Nicht gut.'],'<b>super / mega / prima</b> = świetnie.'],
+    ['Czujesz się tak sobie.','So lala.',['Mega!','Prima!','Freut mich!'],'<b>So lala. / Es geht.</b> = tak sobie / jakoś leci.'],
+    ['Chcesz nowy numer komórki koleżanki.','Wie ist deine Handynummer?',['Wie ist dein Handynummer?','Was ist das?','Wie heißt deine Mama?'],'die Handynummer → <b>deine</b> Handynummer.'],
+    ['Chcesz poznać czyjś profil w social media.','Wie ist dein Profil?',['Wie ist deine Profil?','Wer ist das?','Wo wohnst du?'],'das Profil → <b>dein</b> Profil.']
+  ]
+};
+
+const THEORY = {
+  l2:[
+    ['Jaką końcówkę dostaje regularny czasownik przy <b>ich</b>?','-e',['-st','-t','-en'],'ich wohn<span class="end">e</span>, ich komm<span class="end">e</span>.'],
+    ['Jaką końcówkę dostaje regularny czasownik przy <b>du</b>?','-st',['-e','-t','-en'],'du wohn<span class="end">st</span>, du frag<span class="end">st</span>.'],
+    ['Jaką końcówkę dostaje regularny czasownik przy <b>er / sie / es</b>?','-t',['-e','-st','-en'],'er wohn<span class="end">t</span>, sie komm<span class="end">t</span>.'],
+    ['Dlaczego mówimy <b>du heißt</b>, a nie „du heißst”?','Temat kończy się na ß, więc przy du dodajemy tylko -t',['To błąd w podręczniku','heißen jest całkiem nieregularny','Przy du zawsze dodajemy -t'],'heiß + st → heiß<span class="end">t</span>. Dlatego du heißt = er heißt.'],
+    ['Który czasownik z tego rozdziału jest <b>nieregularny</b>?','sein',['wohnen','fragen','kommen'],'sein: ich <b>bin</b>, du <b>bist</b>, er/sie/es <b>ist</b> – na pamięć.']
+  ],
+  l3:[
+    ['Czy po niemiecku można pominąć zaimek, jak w polskim „Mieszkam w Berlinie”?','Nie – zaimek jest obowiązkowy',['Tak, zawsze','Tylko przy du','Tylko w pytaniach'],'Po niemiecku zawsze: <b>Ich</b> wohne in Berlin.'],
+    ['Na jaki zaimek zamienisz <b>das Mädchen</b>?','es',['sie','er','du'],'Słowo das Mädchen jest gramatycznie nijakie (das), więc → <b>es</b>.']
+  ],
+  l4:[
+    ['Kiedy mówimy <b>meine / deine</b> (z -e)?','Przed rzeczownikiem rodzaju żeńskiego (die)',['Przed rodzajem męskim (der)','Przed rodzajem nijakim (das)','Zawsze w pytaniach'],'die Mama → <b>meine</b> Mama; der Papa → mein Papa.'],
+    ['Jak zapiszesz „profil Thomasa”?',"Thomas' Profil",["Thomas's Profil",'Thomass Profil','Profil Thomas'],'Imię kończy się na -s, więc zamiast -s stawiamy apostrof: <b>Thomas\'</b>.'],
+    ['Które zdanie jest poprawne?','Antons Freundin wohnt in Wien.',["Anton's Freundin wohnt in Wien.",'Die Freundin Anton wohnt in Wien.','Antones Freundin wohnt in Wien.'],'Po niemiecku <b>bez apostrofu</b>: Anton + s → Antons.']
+  ],
+  l5:[
+    ['Co znaczy <b>in</b> w zdaniu „Ich wohne in Berlin”?','w',['z','do','na'],'<b>in</b> = w (gdzie?), <b>aus</b> = z (skąd?).'],
+    ['Co znaczy <b>aus</b> w zdaniu „Ich komme aus Polen”?','z',['w','do','u'],'<b>aus</b> = z — pochodzenie.'],
+    ['Czym właściwie jest <b>Holland</b>?','Tylko dwie prowincje Niderlandów (Nord- i Südholland)',['Oficjalną nazwą całego kraju','Miastem w Niemczech','Regionem Belgii'],'Oficjalnie kraj to <b>die Niederlande</b>, ale w mowie potocznej często mówi się Holland.']
+  ],
+  l6:[
+    ['Na którym miejscu stoi czasownik w zdaniu oznajmującym?','na 2. miejscu',['na 1. miejscu','na końcu','na 3. miejscu'],'Ich | <span class="verb">heiße</span> | Jan. — czasownik zawsze na 2. miejscu.'],
+    ['Co stoi na 1. miejscu w pytaniu typu „Wo wohnt Sophie?”','słówko pytające',['czasownik','podmiot','przyimek'],'W-słówko (1) | czasownik (2) | podmiot (3).'],
+    ['Co stoi na 3. miejscu w pytaniu „Woher kommt Oma Elke?”','podmiot (Oma Elke)',['czasownik (kommt)','słówko pytające','nic'],'Woher | kommt | <b>Oma Elke</b>?']
+  ],
+  l8:[
+    ['Do kogo odnosi się słowo <b>der Fan</b>?','Do kobiet i mężczyzn',['Tylko do mężczyzn','Tylko do kobiet','Tylko do sportowców'],'der Fan – używa się w odniesieniu do obu płci: Ich bin Fan von Bayern München.'],
+    ['Ile buziaków na powitanie to w Niemczech standard?','Jeden – policzek przy policzku, całus w powietrze',['Trzy','Dwa – mocne','Nigdy się nie całuje'],'Standard to jeden: najlepiej tylko lekko dotknąć policzkiem i wysłać całus w powietrze.'],
+    ['Co oznacza wtrącenie <b>äh</b>?','Wahanie – ktoś nie wie, co powiedzieć',['Zachwyt','Złość','Zgodę'],'<b>äh</b> – gdy ktoś nie wie albo się waha. <b>puh</b> – westchnienie, ulga lub trudność.']
+  ]
+};
+
+const ORDER_SENT = [
+  ['Ich heiße Jan.','Nazywam się Jan.'],['Wie heißt du?','Jak się nazywasz?'],['Wo wohnt Sophie?','Gdzie mieszka Sophie?'],
+  ['Woher kommt Oma Elke?','Skąd pochodzi babcia Elke?'],['Wer ist das?','Kto to jest?'],['Was ist das?','Co to jest?'],
+  ['Mein Papa wohnt in Berlin.','Mój tata mieszka w Berlinie.'],['Wie heißt deine Mama?','Jak nazywa się twoja mama?'],
+  ['Liam kommt aus Österreich.','Liam pochodzi z Austrii.'],['Ich bin 15 Jahre alt.','Mam 15 lat.'],['Wie alt bist du?','Ile masz lat?'],
+  ['Wie geht es dir?','Co u ciebie słychać?'],['Woher kommst du?','Skąd pochodzisz?'],['Was machst du?','Co robisz?'],
+  ['Wie ist deine Handynummer?','Jaki jest twój numer komórki?'],['Mein Name ist Anna.','Mam na imię Anna.'],
+  ['Emilia kommt aus der Schweiz.','Emilia pochodzi ze Szwajcarii.'],['Wo wohnst du?','Gdzie mieszkasz?'],
+  ['Ich komme aus Polen.','Pochodzę z Polski.'],['Das ist mein Freund.','To jest mój przyjaciel.'],
+  ['Ich verstehe nicht.','Nie rozumiem.'],['Es geht mir gut.','U mnie dobrze.'],['Jan wohnt in Berlin.','Jan mieszka w Berlinie.'],
+  ['Ich bin Fan von Bayern München.','Jestem kibicem Bayernu Monachium.'],['Wie geht es Ihnen?','Co u pani słychać?'],
+  ['Antons Freundin wohnt in Wien.','Dziewczyna Antona mieszka w Wiedniu.']
+];
+const WQA = [
+  ['Wie','heißt du?','Ich heiße Marie.'],['Woher','kommst du?','Ich komme aus Deutschland.'],['Wo','wohnst du?','Ich wohne in Berlin.'],
+  ['Wie','alt bist du?','Ich bin 15 Jahre alt.'],['Wer','ist das?','Das ist mein Papa.'],['Was','ist das?','Das ist die Elbphilharmonie.'],
+  ['Was','machst du?','Ich frage einfach.'],['Wie','geht es dir?','Super, danke!'],['Wie','ist deine Handynummer?','Meine Handynummer ist 0176 45 33.'],
+  ['Woher','kommt Maja?','Sie kommt aus Poznań.'],['Wo','wohnt Maja?','Sie wohnt in Hamburg.'],['Wer','bist du?','Ich bin Maja.'],
+  ['Woher','kommt Emilia?','Sie kommt aus der Schweiz.'],['Wo','wohnt dein Papa?','Mein Papa wohnt in Berlin.']
+];
+const WWORDS = [['wer','kto'],['was','co'],['wie','jak'],['wo','gdzie'],['woher','skąd']];
+const FEEL = [['mega',6,'mega'],['super',6,'super'],['prima',6,'wspaniale'],['gut',5,'dobrze'],['ganz gut',4,'całkiem dobrze'],['nicht schlecht',4,'nieźle'],['so lala',3,'tak sobie'],['es geht',3,'jakoś leci'],['nicht gut',2,'niedobrze'],['schlecht',1,'źle'],['sehr schlecht',0,'bardzo źle']];
+const GREET = [
+  {g:'Moin moin!',city:'Hamburg',land:'Deutschland',pl:'Niemcy, północ'},
+  {g:'Juten Morjen!',city:'Berlin',land:'Deutschland',pl:'Niemcy, Berlin (gwara)'},
+  {g:'Grüß Gott!',city:'Wien',land:'Österreich',pl:'Austria (i Bawaria)'},
+  {g:'Grüezi!',city:'Luzern',land:'die Schweiz',pl:'Szwajcaria'},
+  {g:'Hoi!',city:'Vaduz',land:'Liechtenstein',pl:'Liechtenstein'}
+];
+const SIGHTS = [
+  {de:'der Stephansdom',pl:'katedra św. Szczepana',city:'Wien',land:'in Österreich'},
+  {de:'das Brandenburger Tor',pl:'Brama Brandenburska',city:'Berlin',land:'in Deutschland'},
+  {de:'das Schloss Vaduz',pl:'Zamek Vaduz',city:'Vaduz',land:'in Liechtenstein'},
+  {de:'die Kapellbrücke',pl:'Most Kaplicowy',city:'Luzern',land:'in der Schweiz'},
+  {de:'die Elbphilharmonie',pl:'filharmonia nad Łabą',city:'Hamburg',land:'in Deutschland'}
+];
+const CITYLAND = [['Hamburg','Niemcy'],['Berlin','Niemcy'],['Dresden','Niemcy'],['Wien','Austria'],['Luzern','Szwajcaria'],['Vaduz','Liechtenstein']];
+const SLANG = {hi:['Hallöchen!','Hallihallo!','Hi!','Hey!','Moin!','Grüß dich!'], bye:['Bis dann!','Tschau!','Bye!','Hau rein!','Tschüss!',"Mach's gut!"]};
+const MAJA_TEXT = 'Hallo! Moin! Willkommen in Hamburg. Ich heiße Maja. Ich komme aus Poznań, aber ich wohne in Deutschland. Und das ist mega: die Elbphilharmonie Hamburg. Tschüss, macht\'s gut!';
+const MAJA_TF = [
+  ['Maja kommt aus Hamburg.',false,'Maja pochodzi z Poznania: „Ich komme aus Poznań”.'],
+  ['Maja wohnt in Deutschland.',true,'„… aber ich wohne in Deutschland.”'],
+  ['Maja kommt aus Poznań.',true,'„Ich komme aus Poznań.”'],
+  ['Die Elbphilharmonie ist in Berlin.',false,'Elbphilharmonie jest w Hamburgu.'],
+  ['Maja wohnt in Polen.',false,'Maja mieszka w Niemczech (w Hamburgu).'],
+  ['Maja sagt „Moin!“.',true,'Tak – „Moin” to typowe powitanie w Hamburgu.']
+];
+
+/* ================= question generators ================= */
+function mc(o){ const options = shuffle(uniq([o.answer, ...o.wrong]).slice(0,4)); return {type:'mc', ...o, options}; }
+function opts4(answer, pool){ return [answer, ...sample(pool.filter(x=>x!==answer),3)]; }
+const lowFirst = s => /^(Das|Mein|Meine) /.test(s) ? s.charAt(0).toLowerCase()+s.slice(1) : s;
+
+function pickSubj(v){
+  for(let k=0;k<20;k++){
+    const r=Math.random(); let S;
+    if(r<.28) S={s:'Ich',p:'ich',low:'ich'};
+    else if(r<.56) S={s:'Du',p:'du',low:'du'};
+    else if(r<.72){ const pr=rnd(['er','sie','es']); S={s:cap(pr),p:pr,low:pr}; }
+    else { const pe=rnd(PEOPLE); S={s:pe.n,p:pe.g,low:lowFirst(pe.n),person:pe}; }
+    if(v==='heißen' && S.person && !/^(Das|Mein|Meine) /.test(S.s)) continue;
+    if(v==='sein' && (/Baby/.test(S.s) || S.p==='es')) continue;
+    return S;
+  }
+  return {s:'Ich',p:'ich',low:'ich'};
+}
+const VT = {
+  wohnen:S=>[S.s+' ',' in '+rnd(CITIES)+'.'],
+  kommen:S=>[S.s+' ',' aus '+rnd(LANDS_PLAIN)+'.'],
+  heißen:S=>[S.s+' ',' '+rnd(FIRSTNAMES)+'.'],
+  fragen:S=>[S.s+' ',' einfach.'],
+  machen:S=>['Was ',' '+S.low+'?'],
+  sein:S=>[S.s+' ',' '+rnd([12,13,14,15,16])+' Jahre alt.']
+};
+const plabel = p => p==='ich'?'ich':p==='du'?'du':'er / sie / es';
+function explainConj(v,p,f){
+  const V=VERBS[v];
+  if(V.irr) return `<b>sein</b> jest nieregularny – formy na pamięć: ich <b>bin</b>, du <b>bist</b>, er/sie/es <b>ist</b>.`;
+  const end=f.slice(V.stem.length);
+  let s=`Temat <b>${V.stem}-</b> + końcówka dla <b>${plabel(p)}</b> → ${V.stem}<span class="end">${end}</span>.`;
+  if(v==='heißen' && p==='du') s+=' Temat kończy się na <b>ß</b>, więc przy du dodajemy tylko <b>-t</b> (nie „heißst”).';
+  if(v==='machen') s+=' <i>machen</i> odmienia się dokładnie jak wohnen – reguła działa dla nowych czasowników!';
+  return s;
+}
+function gConjType(){
+  const v=rnd(Object.keys(VERBS)); const S=pickSubj(v); const f=VERBS[v].f[PIDX[S.p]]; const [b,a]=VT[v](S);
+  return {type:'type', tag:'Odmiana', prompt:'Wpisz właściwą formę czasownika.', hint:`${v} – ${VERBS[v].pl}`, before:b, after:a, answers:[f], show:f, say:b+f+a, explain:explainConj(v,S.p,f), lvl:2};
+}
+function gConjMC(){
+  const v=rnd(Object.keys(VERBS)); const S=pickSubj(v); const f=VERBS[v].f[PIDX[S.p]]; const [b,a]=VT[v](S);
+  let wrong = uniq([...VERBS[v].f, VERBS[v].irr?'sein':v]).filter(x=>x!==f);
+  if(v==='heißen') wrong.push('heißst');
+  if(v==='sein') wrong=['bin','bist','ist','sind'].filter(x=>x!==f);
+  return mc({tag:'Odmiana', prompt:`Wybierz formę czasownika <b>${v}</b> (${VERBS[v].pl}).`, q:`${esc(b)}<span class="gap">___</span>${esc(a)}`, answer:f, wrong:sample(wrong,3), say:b+f+a, explain:explainConj(v,S.p,f), lvl:1});
+}
+function gEnding(){
+  const v=rnd(['wohnen','kommen','fragen','heißen','machen']); const i=Math.floor(Math.random()*3); const f=VERBS[v].f[i]; const end=f.slice(VERBS[v].stem.length);
+  const p=['ich','du',rnd(['er','sie','es'])][i];
+  return mc({tag:'Końcówki', prompt:'Dopisz końcówkę.', q:`${p} ${VERBS[v].stem}<span class="gap">___</span>`, answer:'-'+end, wrong:['-e','-st','-t','-en'], say:`${p} ${f}`, show:`${p} ${f}`, explain:explainConj(v,p,f), lvl:1});
+}
+function gFormMatch(){
+  const v=rnd(['wohnen','kommen','fragen','machen','sein']);
+  return {type:'match', tag:'Odmiana', prompt:`Połącz zaimek z formą czasownika <b>${v}</b>.`, pairs:[['ich',VERBS[v].f[0]],['du',VERBS[v].f[1]],['er / sie / es',VERBS[v].f[2]]], explain:explainConj(v,'du',VERBS[v].f[1]), lvl:1};
+}
+function gTheory(lid){ return ()=>{ const t=rnd(THEORY[lid]); return mc({tag:'Reguła', prompt:'Pytanie o regułę', q:`<span class="pl">${t[0]}</span>`, answer:t[1], wrong:t[2], explain:t[3], lvl:1}); }; }
+
+function gPronPl(){
+  const p=rnd(PRON);
+  if(Math.random()<.5) return mc({tag:'Zaimki', prompt:'Jak to powiedzieć po niemiecku?', q:`<span class="pl">${p.pl}</span>`, answer:p.de, wrong:PRON.map(x=>x.de), say:p.de, explain:PRON.map(x=>`${x.pl} = <b>${x.de}</b>`).join(', '), lvl:1});
+  return mc({tag:'Zaimki', prompt:'Co znaczy ten zaimek?', q:p.de, answer:p.pl, wrong:PRON.map(x=>x.pl), say:p.de, explain:PRON.map(x=>`<b>${x.de}</b> = ${x.pl}`).join(', '), lvl:1});
+}
+function gPronMatch(){ return {type:'match', tag:'Zaimki', prompt:'Połącz pary.', pairs:sample(PRON,4).map(p=>[p.de,p.pl]), lvl:1}; }
+function pronSentence(){
+  const pe=rnd(PEOPLE); const v=rnd(['wohnen','kommen','fragen']); const f=VERBS[v].f[2]; const [,a]=VT[v]({s:'',p:'er'});
+  return {pe, f, a, full:`${pe.n} ${f}${a}`};
+}
+function gPronReplace(){
+  const {pe,f,a,full}=pronSentence(); const ans=cap(pe.g);
+  return {type:'type', tag:'Zaimki', prompt:'Zastąp osobę zaimkiem (er / sie / es).', pre:`${full} =`, before:'', after:` ${f}${a}`, answers:[ans], show:ans, say:`${ans} ${f}${a}`, explain:pe.why+'.', lvl:2};
+}
+function gPronReplaceMC(){
+  const {pe,f,a,full}=pronSentence(); const ans=cap(pe.g);
+  return mc({tag:'Zaimki', prompt:'Którym zaimkiem zastąpisz osobę?', q:`${esc(full)}<br><span class="sub">= <span class="gap">___</span> ${esc(f+a)}</span>`, answer:ans, wrong:['Er','Sie','Es','Du'], say:`${ans} ${f}${a}`, explain:pe.why+'.', lvl:1});
+}
+function gPronFromVerb(){
+  const v=rnd(['wohnen','kommen','fragen','sein','machen']);
+  const i=Math.floor(Math.random()*3); const f=VERBS[v].f[i];
+  let ans, wrong;
+  if(i===0){ans='Ich'; wrong=['Du','Er','Sie'];} else if(i===1){ans='Du'; wrong=['Ich','Er','Sie'];} else {ans=rnd(['Er','Sie','Es']); wrong=['Ich','Du'];}
+  const after = v==='machen' ? ' gerade?' : v==='sein' ? ' 15 Jahre alt.' : VT[v]({s:''})[1];
+  if(v==='machen') return gPronFromVerb();
+  return mc({tag:'Zaimki', prompt:'Który zaimek pasuje do formy czasownika?', q:`<span class="gap">___</span> ${esc(f+after)}`, answer:ans, wrong, say:`${ans} ${f}${after}`, explain:`Forma <b>${f}</b> pasuje tylko do <b>${plabel(['ich','du','er'][i])}</b>.`, lvl:1});
+}
+
+function possItem(){
+  const n=rnd(NOUNS); const own=Math.random()<.5?'mein':'dein'; const fem=n.g==='die'; const word=own+(fem?'e':'');
+  let b,a;
+  if(own==='mein'){
+    if(n.k==='p'){ [b,a]=rnd([['',` ${n.de} wohnt in ${rnd(CITIES)}.`],['',` ${n.de} heißt ${rnd(FIRSTNAMES)}.`],['',` ${n.de} kommt aus Polen.`],['Das ist ',` ${n.de}.`]]); }
+    else { const val={Name:'Anna',Profil:'Marie_Berlin',Handynummer:'0176 4455',Telefonnummer:'030 1234'}[n.de]; [b,a]=['',` ${n.de} ist ${val}.`]; }
+  } else {
+    if(n.k==='p'){ [b,a]=rnd([['Wie heißt ',` ${n.de}?`],['Wo wohnt ',` ${n.de}?`],['Woher kommt ',` ${n.de}?`]]); }
+    else { [b,a]=['Wie ist ',` ${n.de}?`]; }
+  }
+  const ansW = b==='' ? cap(word) : word;
+  const pl = own==='mein'?'mój / moja / moje':'twój / twoja / twoje';
+  const explain = `<b>${n.g} ${n.de}</b> → ${fem?`rodzaj żeński, więc dodajemy <span class="end">-e</span>: <b>${word}</b>`:`rodzaj ${n.g==='der'?'męski':'nijaki'}, więc bez końcówki: <b>${word}</b>`}.`;
+  return {n,own,word,ansW,b,a,pl,explain};
+}
+function gPossMC(){
+  const it=possItem(); const alt = it.word.endsWith('e') ? it.word.slice(0,-1) : it.word+'e';
+  const wrong = [it.b===''?cap(alt):alt]; const other = (it.own==='mein'?'dein':'mein'); wrong.push(it.b===''?cap(other+(it.word.endsWith('e')?'e':'')):other+(it.word.endsWith('e')?'e':''));
+  return mc({tag:'mein / dein', prompt:`Uzupełnij (${it.pl}). Rodzaj: <b>${it.n.g} ${it.n.de}</b>`, q:`${esc(it.b)}<span class="gap">___</span>${esc(it.a)}`, answer:it.ansW, wrong, say:it.b+it.ansW+it.a, explain:it.explain, lvl:1});
+}
+function gPossType(){
+  const it=possItem(); const showGender = Math.random()<.5;
+  return {type:'type', tag:'mein / dein', prompt:`Wpisz <b>${it.own}</b> albo <b>${it.own}e</b> (${it.pl}).`, hint: showGender?`${it.n.g} ${it.n.de}`:'Pomyśl: der, die czy das?', before:it.b, after:it.a, answers:[it.ansW], show:it.ansW, say:it.b+it.ansW+it.a, explain:it.explain, lvl:2};
+}
+function genExplain(n){ return /(s|x|z|tz|ß)$/.test(n) ? `Imię <b>${n}</b> kończy się na -s, -x, -z lub -tz, więc zamiast końcówki stawiamy apostrof: <b>${n}'</b>.` : `Do imienia dodajemy <span class="end">-s</span> <b>bez apostrofu</b>: ${n}<span class="end">s</span>.`; }
+function gGenMC(){
+  const nm=rnd(GNAMES); const no=rnd(GNOUNS); const ok=genOf(nm.n)+' '+no.de;
+  const wrong = /(s|x|z|tz)$/.test(nm.n) ? [nm.n+'s '+no.de, nm.n+"'s "+no.de, no.de+' '+nm.n] : [nm.n+"'s "+no.de, nm.n+'es '+no.de, no.de+' '+nm.n];
+  return mc({tag:'Czyje?', prompt:'Jak to powiesz po niemiecku?', q:`<span class="pl">${no.pl} ${nm.pl}</span>`, answer:ok, wrong, say:ok, explain:genExplain(nm.n), lvl:1});
+}
+function gGenType(){
+  const nm=rnd(GNAMES); const no=rnd(GNOUNS); const ok=genOf(nm.n)+' '+no.de;
+  return {type:'type', tag:'Czyje?', prompt:`Napisz po niemiecku: <b>${no.pl} ${nm.pl}</b>`, hint:`${nm.n} + ${no.de}`, free:true, answers:[ok], show:ok, say:ok, explain:genExplain(nm.n), lvl:2};
+}
+
+function inAusItem(){
+  if(Math.random()<.5){ const S=rnd(['Jan','Ich','Mein Papa','Maja','Du','Oma Elke']); const f={Ich:'wohne',Du:'wohnst'}[S]||'wohnt'; const c=rnd(CITIES); return {b:`${S} ${f} `, a:` ${c}.`, ans:'in', explain:`<b>wohnen in</b> + miasto/kraj → gdzie mieszkasz? <b>in</b> = w.`}; }
+  const S=rnd(['Justyna','Ich','Liam','Du','Maja','Emilia']); const f={Ich:'komme',Du:'kommst'}[S]||'kommt'; const c=rnd(['Polen','Österreich','Deutschland','Italien','Frankreich','Poznań','Tschechien']);
+  return {b:`${S} ${f} `, a:` ${c}.`, ans:'aus', explain:`<b>kommen aus</b> → skąd pochodzisz? <b>aus</b> = z.`};
+}
+function gInAusMC(){ const it=inAusItem(); return mc({tag:'in / aus', prompt:'Wybierz przyimek.', q:`${esc(it.b)}<span class="gap">___</span>${esc(it.a)}`, answer:it.ans, wrong:['in','aus'], say:it.b+it.ans+it.a, explain:it.explain, lvl:1}); }
+function gInAusType(){ const it=inAusItem(); return {type:'type', tag:'in / aus', prompt:'Wpisz <b>in</b> albo <b>aus</b>.', before:it.b, after:it.a, answers:[it.ans], show:it.ans, say:it.b+it.ans+it.a, explain:it.explain, lvl:2}; }
+function gCountryMC(){
+  const c=rnd(COUNTRIES);
+  if(Math.random()<.5) return mc({tag:'Kraje', prompt:'Jak nazywa się ten kraj po niemiecku?', q:`<span class="pl">${c.pl}</span>`, answer:c.de, wrong:sample(COUNTRIES.filter(x=>x!==c).map(x=>x.de),3), say:c.de, explain:`${c.pl} = <b>${c.de}</b>`, lvl:1});
+  return mc({tag:'Kraje', prompt:'Co to za kraj?', q:c.de, answer:c.pl, wrong:sample(COUNTRIES.filter(x=>x!==c).map(x=>x.pl),3), say:c.de, explain:`<b>${c.de}</b> = ${c.pl}`, lvl:1});
+}
+function gCountryType(){
+  const c=rnd(COUNTRIES.filter(x=>!['USA'].includes(x.pl))); const bare=c.de.replace(/^die /,'');
+  return {type:'type', tag:'Kraje', prompt:`Napisz po niemiecku: <b>${c.pl}</b>`, free:true, answers:uniq([c.de,bare]), show:c.de, say:c.de, explain:`${c.pl} = <b>${c.de}</b>`, lvl:2};
+}
+function gCountryMatch(){ return {type:'match', tag:'Kraje', prompt:'Połącz kraj z polską nazwą.', pairs:sample(COUNTRIES,4).map(c=>[c.de,c.pl]), lvl:1}; }
+function gAusDer(){
+  const c = Math.random()<.55 ? rnd(COUNTRIES.filter(x=>x.aus)) : rnd(COUNTRIES.filter(x=>!x.aus));
+  const ok = c.aus || ('aus '+c.de); const bare=c.de.replace(/^die /,'');
+  const wrong = c.aus ? ['aus '+c.de, 'aus '+bare, 'in '+c.de] : ['aus der '+c.de, 'aus die '+c.de, 'in '+c.de];
+  const pl = {Polska:'Polski',Niemcy:'Niemiec',Austria:'Austrii',Francja:'Francji','Włochy':'Włoch',Czechy:'Czech','Wielka Brytania':'Wielkiej Brytanii',Szwajcaria:'Szwajcarii',Ukraina:'Ukrainy',Słowacja:'Słowacji',Turcja:'Turcji',USA:'USA','Holandia (Niderlandy)':'Holandii'}[c.pl] || c.pl;
+  return mc({tag:'aus + kraj', prompt:`Pochodzę z ${pl}.`, q:`Ich komme <span class="gap">___</span>.`, answer:ok, wrong, say:`Ich komme ${ok}.`, explain: c.aus ? `Kraj z rodzajnikiem (<b>${c.de}</b>) → <b>${ok}</b>.` : `${c.de} nie ma rodzajnika → po prostu <b>${ok}</b>.`, lvl:2});
+}
+
+function gOrder(){
+  const [de,pl]=rnd(ORDER_SENT); const punct=de.slice(-1); const toks=de.slice(0,-1).split(' ');
+  return {type:'order', tag:'Szyk zdania', prompt:'Ułóż zdanie po niemiecku.', q:`<span class="pl">${pl}</span>`, tokens:toks, punct, show:de, say:de, explain: punct==='?' ? 'Pytanie: <b>W-słówko (1) | czasownik (2) | podmiot (3)</b>.' : 'Zdanie oznajmujące: <b>czasownik zawsze na 2. miejscu</b>.', lvl:2};
+}
+function gWFrage(){
+  const [w,rest,a]=rnd(WQA);
+  return mc({tag:'W-Fragen', prompt:'Wybierz słówko pytające pasujące do odpowiedzi.', q:`<span class="gap">___</span> ${esc(rest)}<br><span class="sub">– ${esc(a)}</span>`, answer:w, wrong:['Wie','Wo','Woher','Wer','Was'], say:`${w} ${rest}`, explain:WWORDS.map(x=>`<b>${x[0]}</b> = ${x[1]}`).join(' · '), lvl:1});
+}
+function gWType(){
+  const [w,rest,a]=rnd(WQA);
+  return {type:'type', tag:'W-Fragen', prompt:'Wpisz słówko pytające.', pre:`– ${a}`, before:'', after:` ${rest}`, answers:[w], show:w, say:`${w} ${rest}`, explain:WWORDS.map(x=>`<b>${x[0]}</b> = ${x[1]}`).join(' · '), lvl:2};
+}
+function gWMatch(){ return {type:'match', tag:'W-Fragen', prompt:'Połącz słówka pytające.', pairs:sample(WWORDS,4), lvl:1}; }
+function gQAMatch(){
+  const picks=[]; const usedQ=new Set();
+  for(const x of shuffle(WQA)){ const q=x[0]+' '+x[1]; if(usedQ.has(q)) continue; usedQ.add(q); picks.push([q,x[2]]); if(picks.length===4) break; }
+  return {type:'match', tag:'Pytanie – odpowiedź', prompt:'Połącz pytanie z odpowiedzią.', pairs:picks, rightDe:true, lvl:1};
+}
+
+function vocabGen(groups, tag){
+  const pool = () => groups.flatMap(g=>VOCAB[g]);
+  return {
+    mc:()=>{ const P=pool(); const it=rnd(P);
+      if(Math.random()<.5) return mc({tag, prompt:'Co to znaczy?', q:esc(it[0]), answer:it[1], wrong:sample(P.filter(x=>x!==it).map(x=>x[1]),3), say:it[0], explain:`<b>${esc(it[0])}</b> = ${it[1]}`, lvl:1});
+      return mc({tag, prompt:'Jak to powiedzieć po niemiecku?', q:`<span class="pl">${it[1]}</span>`, answer:it[0], wrong:sample(P.filter(x=>x!==it).map(x=>x[0]),3), say:it[0], explain:`${it[1]} = <b>${esc(it[0])}</b>`, lvl:1}); },
+    match:()=>{ const P=pool(); return {type:'match', tag, prompt:'Połącz pary.', pairs:sample(P,4).map(x=>[x[0],x[1]]), lvl:1}; },
+    type:()=>{ const P=pool().filter(x=>!x[0].includes('…')); const it=rnd(P); const bare=it[0].replace(/^(der|die|das) /,'');
+      return {type:'type', tag, prompt:`Napisz po niemiecku: <b>${it[1]}</b>`, free:true, answers:uniq([it[0],bare]), show:it[0], say:it[0], explain:`${it[1]} = <b>${esc(it[0])}</b>`, lvl:2}; }
+  };
+}
+function gSituation(lid){ return ()=>{ const s=rnd(SITUATIONS[lid]); return mc({tag:'Sytuacja', prompt:'Co powiesz?', q:`<span class="pl">${s[0]}</span>`, answer:s[1], wrong:s[2], say:s[1], explain:s[3], lvl:1}); }; }
+function gFormal(){
+  const items=[['Guten Tag, Frau Peters!','formalnie'],['Auf Wiedersehen, Herr Ludwig!','formalnie'],['Wie geht es Ihnen?','formalnie'],['Guten Abend, Frau Schmidt!','formalnie'],
+    ['Grüß dich, Philip!','nieformalnie'],['Hi!','nieformalnie'],['Tschüss!','nieformalnie'],['Bis bald!','nieformalnie'],['Wie geht es dir?','nieformalnie'],["Mach's gut!",'nieformalnie'],['Hau rein!','nieformalnie'],['Kein Ding.','nieformalnie']];
+  const it=rnd(items);
+  return mc({tag:'Ty czy Pan/Pani?', prompt:'Do kogo tak powiesz?', q:esc(it[0]), answer: it[1]==='formalnie'?'do pani / pana (formalnie)':'do kolegi (nieformalnie)', wrong:['do pani / pana (formalnie)','do kolegi (nieformalnie)'], say:it[0], explain: it[1]==='formalnie' ? 'Formalnie: Guten Tag / Auf Wiedersehen + Frau/Herr, <b>Ihnen</b>.' : 'Nieformalnie: Hallo, Hi, Grüß dich, Tschüss, Bis bald, <b>dir</b>.', lvl:1});
+}
+function gTimeGreet(){
+  const h=rnd([7,8,9,11,13,15,17,19,20,21]); const ans = h<10?'Guten Morgen!':h<18?'Guten Tag!':'Guten Abend!';
+  return mc({tag:'Pora dnia', prompt:`Jest godzina <b>${h}:00</b>. Witasz się z kimś. Co mówisz?`, q:`<span class="pl mono">${String(h).padStart(2,'0')}:00</span>`, answer:ans, wrong:['Guten Morgen!','Guten Tag!','Guten Abend!','Gute Nacht!'], say:ans, explain:'Guten Morgen – do ok. 10:00 · Guten Tag – od ok. 10:00 · Guten Abend – wieczorem · Gute Nacht – tylko na pożegnanie przed snem.', lvl:1});
+}
+function gFeelBest(){
+  const lv=shuffle(uniq(FEEL.map(f=>f[1]))).slice(0,4); const opts=lv.map(l=>rnd(FEEL.filter(f=>f[1]===l)));
+  const best=Math.random()<.5; const ans=opts.reduce((m,x)=> best ? (x[1]>m[1]?x:m) : (x[1]<m[1]?x:m));
+  return mc({tag:'Samopoczucie', prompt:`Która odpowiedź na „Wie geht's?” jest <b>${best?'najbardziej pozytywna':'najbardziej negatywna'}</b>?`, answer:ans[0], wrong:opts.filter(x=>x!==ans).map(x=>x[0]), say:`Es geht mir ${ans[0]}.`, explain:'Skala: mega / super / prima → gut → ganz gut / nicht schlecht → so lala / es geht → nicht gut → schlecht → sehr schlecht.', lvl:1});
+}
+function gSymbols(){
+  const S=[['@','das at'],['.','der Punkt'],['-','der Bindestrich'],['_','der Unterstrich']];
+  if(Math.random()<.6){ const s=rnd(S); return mc({tag:'Online', prompt:'Jak przeczytasz ten znak w adresie?', q:`<span class="mono">${s[0]}</span>`, answer:s[1], wrong:S.map(x=>x[1]), say:s[1], explain:'@ = at · . = Punkt · - = Bindestrich · _ = Unterstrich', lvl:1}); }
+  const ex=rnd([['marie_berlin','marie Unterstrich berlin'],['jan-kowalski','jan Bindestrich kowalski'],['mia@web.de','mia at web Punkt de'],['max_01@gmx.de','max Unterstrich null eins at gmx Punkt de']]);
+  const wrongs=[ex[1].replace('Unterstrich','Bindestrich'),ex[1].replace('Bindestrich','Unterstrich'),ex[1].replace(' at ',' Punkt '),ex[1].replace('Punkt','Strich')].filter(x=>x!==ex[1]);
+  return mc({tag:'Online', prompt:'Jak przeczytasz ten adres?', q:`<span class="mono">${ex[0]}</span>`, answer:ex[1], wrong:uniq(wrongs), say:ex[1], explain:'@ = at · . = Punkt · - = Bindestrich · _ = Unterstrich', lvl:1});
+}
+function gGreetPlace(){
+  const g=rnd(GREET);
+  if(Math.random()<.5) return mc({tag:'Landeskunde', prompt:'Gdzie tak cię przywitają?', q:esc(g.g), answer:g.city, wrong:GREET.map(x=>x.city).concat(['Dresden']), say:g.g, explain:GREET.map(x=>`<b>${x.g}</b> – ${x.city}`).join(' · '), lvl:1});
+  return mc({tag:'Landeskunde', prompt:`Jak przywitają cię w mieście <b>${g.city}</b>?`, answer:g.g, wrong:GREET.map(x=>x.g), say:g.g, explain:GREET.map(x=>`<b>${x.g}</b> – ${x.city}`).join(' · '), lvl:1});
+}
+function gSight(){
+  const s=rnd(SIGHTS); const full=`${cap(s.de)} ist in ${s.city}, ${s.land}.`;
+  if(Math.random()<.5) return mc({tag:'Zabytki', prompt:`Gdzie jest ${s.pl}?`, q:`${esc(cap(s.de))} ist in <span class="gap">___</span>.`, answer:s.city, wrong:SIGHTS.map(x=>x.city).concat(['Dresden']), say:full, explain:full, lvl:1});
+  return {type:'type', tag:'Zabytki', prompt:`Wpisz miasto (${s.pl}).`, before:`${cap(s.de)} ist in `, after:`, ${s.land}.`, answers:[s.city], show:s.city, say:full, explain:full, lvl:2};
+}
+function gCityLand(){ const c=rnd(CITYLAND); return mc({tag:'Landeskunde', prompt:`W jakim kraju leży <b>${c[0]}</b>?`, answer:c[1], wrong:['Niemcy','Austria','Szwajcaria','Liechtenstein'], explain:CITYLAND.map(x=>`${x[0]} – ${x[1]}`).join(' · '), lvl:1}); }
+function gSlang(){ const hi=Math.random()<.5; const w=rnd(hi?SLANG.hi:SLANG.bye); return mc({tag:'Młodzieżowo', prompt:'Powitanie czy pożegnanie?', q:esc(w), answer:hi?'powitanie':'pożegnanie', wrong:['powitanie','pożegnanie'], say:w, explain:`Powitania: ${SLANG.hi.join(' ')} · Pożegnania: ${SLANG.bye.join(' ')}`, lvl:1}); }
+function gMaja(){ const t=rnd(MAJA_TF); return mc({tag:'Czytanie', prompt:`Przeczytaj tekst Mai i oceń zdanie.<br><span class="hint">„${esc(MAJA_TEXT)}”</span>`, q:esc(t[0]), answer:t[1]?'richtig (prawda)':'falsch (fałsz)', wrong:['richtig (prawda)','falsch (fałsz)'], say:t[0], explain:t[2], lvl:1}); }
+
+/* ---- numbers 0–20 ---- */
+const NUMS=['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf','dreizehn','vierzehn','fünfzehn','sechzehn','siebzehn','achtzehn','neunzehn','zwanzig'];
+const NUM_TRAPS={16:['sechszehn'],17:['siebenzehn'],11:['einzehn'],12:['zweizehn'],20:['zweizehn','zwanzehn'],1:['ein'],7:['siebzehn'],6:['sechzehn']};
+function numExplain(n){
+  if(n<=12) return `${n} = <b>${NUMS[n]}</b> — liczby 0–12 znamy na pamięć.`;
+  if(n===20) return '20 = <b>zwanzig</b>.';
+  let s=`${n} = ${NUMS[n-10]} + zehn → <b>${NUMS[n]}</b>.`;
+  if(n===16) s+=' Uwaga: <b>sechzehn</b> – bez „s” z sechs.';
+  if(n===17) s+=' Uwaga: <b>siebzehn</b> – bez „en” z sieben.';
+  return s;
+}
+const rn = () => 1+Math.floor(Math.random()*20);
+function gNumMC(){
+  const n=rn();
+  if(Math.random()<.5){ const wrong=uniq([...(NUM_TRAPS[n]||[]),NUMS[n-1],NUMS[n+1],NUMS[n+10],NUMS[n-10]].filter(x=>x&&x!==NUMS[n])).slice(0,3);
+    return mc({tag:'Liczby', prompt:'Jak to powiedzieć po niemiecku?', q:`<span class="mono">${n}</span>`, answer:NUMS[n], wrong, say:NUMS[n], explain:numExplain(n), lvl:1}); }
+  const near=uniq([n-1,n+1,n+10,n-10,n+2].filter(x=>x>=0&&x<=20&&x!==n)).slice(0,3).map(String);
+  return mc({tag:'Liczby', prompt:'Jaka to liczba?', q:NUMS[n], answer:String(n), wrong:near, say:NUMS[n], explain:numExplain(n), lvl:1});
+}
+function gNumType(){ const n=rn(); return {type:'type', tag:'Liczby', prompt:`Napisz słowem po niemiecku: <b class="mono">${n}</b>`, free:true, answers:[NUMS[n]], show:NUMS[n], say:NUMS[n], explain:numExplain(n), lvl:2}; }
+function gNumMatch(){ const ns=sample([...Array(20).keys()].map(i=>i+1),4); return {type:'match', tag:'Liczby', prompt:'Połącz liczbę ze słowem.', pairs:ns.map(n=>[NUMS[n],String(n)]), lvl:1}; }
+function gNumMath(){ const a=1+Math.floor(Math.random()*10), b=1+Math.floor(Math.random()*(20-a)); const s=a+b;
+  const wrong=uniq([...(NUM_TRAPS[s]||[]),NUMS[s-1],NUMS[s+1]].filter(x=>x&&x!==NUMS[s]));
+  return mc({tag:'Liczby', prompt:'Policz i wybierz wynik.', q:`${NUMS[a]} + ${NUMS[b]} = ?`, answer:NUMS[s], wrong, say:`${NUMS[a]} plus ${NUMS[b]} ist ${NUMS[s]}`, explain:`${a} + ${b} = ${s} → ${numExplain(s)}`, lvl:1}); }
+function gAge(){ const n=11+Math.floor(Math.random()*9); const S=rnd([['Ich','bin'],['Du','bist'],['Mia','ist'],['Mein Bro','ist']]);
+  return {type:'type', tag:'Wiek', prompt:`Wpisz wiek słowem (<b class="mono">${n}</b>).`, before:`${S[0]} ${S[1]} `, after:' Jahre alt.', answers:[NUMS[n]], show:NUMS[n], say:`${S[0]} ${S[1]} ${NUMS[n]} Jahre alt.`, explain:numExplain(n)+' Wiek: <b>sein</b> + liczba + Jahre alt.', lvl:2}; }
+
+/* ---- short note: wer ist das, woher, wo ---- */
+const PL_GEN={Polen:'Polski',Deutschland:'Niemiec',Österreich:'Austrii',Italien:'Włoch',Frankreich:'Francji',Tschechien:'Czech',Liechtenstein:'Liechtensteinu','der Schweiz':'Szwajcarii','der Türkei':'Turcji','der Ukraine':'Ukrainy'};
+const PL_LOC={Berlin:'w Berlinie',Hamburg:'w Hamburgu',Wien:'w Wiedniu',Dresden:'w Dreźnie',Luzern:'w Lucernie',München:'w Monachium',Vaduz:'w Vaduz'};
+const NOTE_LANDS=Object.keys(PL_GEN);
+const FEM=['Lena','Mia','Emma','Laura','Sophie','Marie','Emilia','Maja'], MASC=['Paul','Jonas','Anton','Liam','Felix','Max','Philip','Jan'];
+function notePerson(){ const f=Math.random()<.5; const name=rnd(f?FEM:MASC); const ff=Math.random()<.5; let fname; do{ fname=rnd(ff?FEM:MASC);}while(fname===name);
+  return {name, age:11+Math.floor(Math.random()*7), land:rnd(NOTE_LANDS), city:rnd(CITIES), ff, fname, fland:rnd(NOTE_LANDS)}; }
+const fword = p => p.ff?'Freundin':'Freund';
+function noteText(p){ return `Hallo! Ich heiße ${p.name}. Ich bin ${NUMS[p.age]} Jahre alt. Ich komme aus ${p.land} und ich wohne in ${p.city}. ${p.ff?'Meine Freundin':'Mein Freund'} heißt ${p.fname}. ${p.ff?'Sie':'Er'} kommt aus ${p.fland}.`; }
+const noteCard = p => `<div class="notecard">${esc(noteText(p))}</div>`;
+function gNoteTF(){
+  const p=notePerson(); const otherL=rnd(NOTE_LANDS.filter(x=>x!==p.land)), otherF=rnd(NOTE_LANDS.filter(x=>x!==p.fland)), otherC=rnd(CITIES.filter(x=>x!==p.city)), otherA=p.age+rnd([-1,1,2]);
+  const st=rnd([
+    [`${p.name} kommt aus ${p.land}.`,true],[`${p.name} kommt aus ${otherL}.`,false],
+    [`${p.name} wohnt in ${p.city}.`,true],[`${p.name} wohnt in ${otherC}.`,false],
+    [`${p.name} ist ${NUMS[p.age]} Jahre alt.`,true],[`${p.name} ist ${NUMS[otherA]} Jahre alt.`,false],
+    [`${p.fname} kommt aus ${p.fland}.`,true],[`${p.fname} kommt aus ${otherF}.`,false],
+    [`${p.fname} ist ${genOf(p.name)} ${fword(p)}.`,true]]);
+  return mc({tag:'Richtig / Falsch', prompt:'Przeczytaj notatkę. Prawda czy fałsz?', q:`${noteCard(p)}${esc(st[0])}`, answer:st[1]?'richtig (prawda)':'falsch (fałsz)', wrong:['richtig (prawda)','falsch (fałsz)'], say:st[0], explain:`W notatce: ${p.name} – ${p.age} lat, z ${PL_GEN[p.land]}, mieszka ${PL_LOC[p.city]}. ${p.fname} pochodzi z ${PL_GEN[p.fland]}.`, lvl:1});
+}
+function gNoteMC(){
+  const p=notePerson(); const k=rnd(['woher','wo','alt','wer','fwoher']);
+  const Q={
+    woher:[`Woher kommt ${p.name}?`,`Aus ${p.land}.`,NOTE_LANDS.filter(x=>x!==p.land).map(x=>`Aus ${x}.`)],
+    wo:[`Wo wohnt ${p.name}?`,`In ${p.city}.`,CITIES.filter(x=>x!==p.city).map(x=>`In ${x}.`)],
+    alt:[`Wie alt ist ${p.name}?`,`${cap(NUMS[p.age])} Jahre alt.`,[p.age-1,p.age+1,p.age+2].map(n=>`${cap(NUMS[n])} Jahre alt.`)],
+    wer:[`Wer ist ${p.fname}?`,`${genOf(p.name)} ${fword(p)}.`,[`${genOf(p.name)} Papa.`,`${genOf(p.fname)} Oma.`,`${genOf(p.name)} ${p.ff?'Oma':'Bro'}.`]],
+    fwoher:[`Woher kommt ${p.fname}?`,`Aus ${p.fland}.`,NOTE_LANDS.filter(x=>x!==p.fland).map(x=>`Aus ${x}.`)]
+  }[k];
+  return mc({tag:'Kto? Skąd?', prompt:'Przeczytaj notatkę i odpowiedz.', q:`${noteCard(p)}${esc(Q[0])}`, answer:Q[1], wrong:sample(Q[2],3), say:`${Q[0]} ${Q[1]}`, explain:k==='wer'?`<b>Wer ist …?</b> = Kto to jest? ${genOf(p.name)} ${fword(p)} = ${fword(p)==='Freundin'?'przyjaciółka':'przyjaciel'} osoby ${p.name}.`:`<b>Woher?</b> → aus · <b>Wo?</b> → in · <b>Wie alt?</b> → liczba + Jahre alt.`, lvl:1});
+}
+function gNoteWrite(){
+  const p=notePerson(); const k=rnd(['name','age','land','city','friend']);
+  const card=`Jesteś: <b>${p.name}</b>, ${p.age} lat, pochodzisz z ${PL_GEN[p.land]}, mieszkasz ${PL_LOC[p.city]}, ${p.ff?'przyjaciółka':'przyjaciel'}: ${p.fname}.`;
+  const F={
+    name:['swoje imię',[`Ich heiße ${p.name}.`,`Ich bin ${p.name}.`,`Mein Name ist ${p.name}.`]],
+    age:['swój wiek (liczba słowem)',[`Ich bin ${NUMS[p.age]} Jahre alt.`,`Ich bin ${p.age} Jahre alt.`]],
+    land:['skąd pochodzisz',[`Ich komme aus ${p.land}.`]],
+    city:['gdzie mieszkasz',[`Ich wohne in ${p.city}.`]],
+    friend:[`jak ma na imię ${p.ff?'twoja przyjaciółka':'twój przyjaciel'}`,[`${p.ff?'Meine Freundin':'Mein Freund'} heißt ${p.fname}.`,`${p.ff?'Meine Freundin':'Mein Freund'} ist ${p.fname}.`]]
+  }[k];
+  return {type:'type', tag:'Notatka', prompt:`${card}<br>Napisz jedno zdanie: <b>${F[0]}</b>.`, free:true, answers:F[1], show:F[1][0], say:F[1][0], explain:'Wzór notatki: Ich heiße … · Ich bin … Jahre alt. · Ich komme aus … · Ich wohne in … · Meine Freundin / Mein Freund heißt …', lvl:2};
+}
+const SEIN_S=[['Wer ',' das?','ist'],['Wer ',' du?','bist'],['Ich ',' Maja.','bin'],['Das ',' meine Freundin.','ist'],['Wer ',' Mia?','ist'],['Du ',' mein Bro.','bist'],['Ich ',' vierzehn Jahre alt.','bin'],['Das ',' mein Papa.','ist'],['Wie alt ',' du?','bist'],['Er ',' Fan von Bayern München.','ist']];
+function gSeinMC(){ const s=rnd(SEIN_S); return mc({tag:'sein', prompt:'Wybierz formę <b>sein</b>.', q:`${esc(s[0])}<span class="gap">___</span>${esc(s[1])}`, answer:s[2], wrong:['bin','bist','ist','sein'], say:s[0]+s[2]+s[1], explain:'ich <b>bin</b> · du <b>bist</b> · er/sie/es <b>ist</b>. <b>Wer ist das?</b> = Kto to jest?', lvl:1}); }
+function gSeinType(){ const s=rnd(SEIN_S); return {type:'type', tag:'sein', prompt:'Wpisz formę czasownika <b>sein</b>.', before:s[0], after:s[1], answers:[s[2]], show:s[2], say:s[0]+s[2]+s[1], explain:'ich <b>bin</b> · du <b>bist</b> · er/sie/es <b>ist</b>.', lvl:2}; }
+
+const V1=vocabGen(['begr','verab','bekannt','hoefl'],'Słówka'), V7=vocabGen(['wohl','fam','online','probl','info'],'Słówka'), VC=vocabGen(['countries'],'Kraje');
+
+/* ================= lessons ================= */
+const LESSONS = [
+ {id:'l1', title:'Hallo! Powitania i poznawanie się', sub:'Guten Morgen · Tschüss · Freut mich · Danke', min:7,
+  gens:[[gSituation('l1'),4],[gTimeGreet,2],[gFormal,2],[V1.mc,3],[V1.match,2],[V1.type,1]],
+  slides:[
+   {k:'Powitania', t:'Pora dnia wybiera powitanie', html:`<p>Przesuń suwak i zobacz, czym się przywitać. Kliknij zwrot, żeby go usłyszeć.</p>
+     <div class="hourw"><input type="range" id="hour" min="6" max="23" value="8" aria-label="Godzina"><div class="hourout"></div></div>
+     <div class="note"><b>Gute Nacht!</b> to nie powitanie – mówisz je wieczorem na pożegnanie, gdy ktoś idzie spać.</div>`, mount:hourWidget},
+   {k:'Ty czy Pan/Pani?', t:'Formalnie czy na luzie', html:`<div class="cols">
+     <div class="box"><h3>Do pani / pana</h3><ul><li>${sayBtn('Guten Tag, Frau Peters!')}</li><li>${sayBtn('Guten Morgen, Herr Ludwig!')}</li><li>${sayBtn('Auf Wiedersehen, Herr Ludwig!')}</li><li>${sayBtn('Gute Nacht, Frau Schmidt!')}</li></ul></div>
+     <div class="box"><h3>Do kolegi</h3><ul><li>${sayBtn('Hallo!')} ${sayBtn('Hi!')} ${sayBtn('Hey!')}</li><li>${sayBtn('Grüß dich!')}</li><li>${sayBtn('Tschüss!')} ${sayBtn('Tschau!')}</li><li>${sayBtn('Bis bald!')} · ${sayBtn("Mach's gut!")}</li></ul></div></div>
+     <p><b>Frau</b> = pani, <b>Herr</b> = pan – zawsze z nazwiskiem: <i>Frau Peters, Herr Ludwig</i>.</p>`},
+   {k:'Kennenlernen', t:'Poznajmy się', html:`<div class="dialog">
+     <div class="bubble">${sayBtn('Hallo! Wie heißt du?')}<small>Cześć! Jak się nazywasz?</small></div>
+     <div class="bubble r">${sayBtn('Ich heiße Mia. Und du?')}<small>Nazywam się Mia. A ty?</small></div>
+     <div class="bubble">${sayBtn('Ich bin Jonas. Freut mich!')}<small>Jestem Jonas. Miło mi!</small></div>
+     <div class="bubble r">${sayBtn('Freut mich auch.')}<small>Mnie również.</small></div>
+     <div class="bubble">${sayBtn('Wer ist das?')}<small>Kto to jest?</small></div>
+     <div class="bubble r">${sayBtn('Das ist Emilia.')}<small>To jest Emilia.</small></div></div>
+     <div class="note">Trzy sposoby na przedstawienie się: <b>Ich heiße Mia.</b> · <b>Ich bin Mia.</b> · <b>Mein Name ist Mia.</b></div>`},
+   {k:'Höflichkeit', t:'Danke i Bitte', html:`<div class="cols">
+     <div class="box"><h3>Dziękujesz</h3><ul><li>${sayBtn('Danke.')} – Dziękuję.</li><li>${sayBtn('Danke schön.')} – Pięknie dziękuję.</li><li>${sayBtn('Vielen Dank!')} – Wielkie dzięki!</li></ul></div>
+     <div class="box"><h3>Odpowiadasz</h3><ul><li>${sayBtn('Bitte!')} / ${sayBtn('Bitte schön!')} / ${sayBtn('Bitte sehr!')}</li><li>${sayBtn('Gern!')} – Nie ma za co.</li><li>${sayBtn('Kein Ding.')} – Nie ma sprawy (pot.)</li></ul></div></div>
+     <div class="note"><b>Bitte</b> znaczy i „proszę” (gdy o coś prosisz albo coś podajesz), i „nie ma za co”.</div>`}
+  ]},
+ {id:'l2', title:'Czasowniki: ich wohne, du wohnst', sub:'wohnen · kommen · fragen · heißen · sein', min:8,
+  gens:[[gConjMC,3],[gConjType,4],[gEnding,2],[gFormMatch,1],[gTheory('l2'),1]],
+  slides:[
+   {k:'Reguła', t:'Temat + końcówka', html:`<p>Niemiecki bezokolicznik kończy się zwykle na <b>-en</b>. Odcinasz <b>-en</b> i dostajesz <b>temat</b>. Do tematu doklejasz końcówkę zależną od osoby.</p>
+     <div class="tbl-wrap"><table class="t conj"><tbody>
+      <tr><th>bezokolicznik</th><td>wohn<span class="muted">en</span></td></tr>
+      <tr data-say="ich wohne"><th>ich (ja)</th><td>wohn<span class="end">e</span></td></tr>
+      <tr data-say="du wohnst"><th>du (ty)</th><td>wohn<span class="end">st</span></td></tr>
+      <tr data-say="er wohnt"><th>er / sie / es</th><td>wohn<span class="end">t</span></td></tr></tbody></table></div>
+     <div class="note">Zapamiętaj trzy końcówki: <span class="end">-e</span> · <span class="end">-st</span> · <span class="end">-t</span></div>`},
+   {k:'Ćwicz', t:'Wszystkie czasowniki rozdziału', html:`<p>Wybierz czasownik. Kliknij wiersz, żeby usłyszeć formę.</p><div class="conjw"></div>`, mount:conjWidget},
+   {k:'Pułapka', t:'heißen: du heißt', html:`<p>Temat <b>heiß-</b> kończy się już na <b>ß</b> (to „ss”). Gdy dodasz <b>-st</b>, wyszłoby „heißst” – trzy „s” pod rząd. Dlatego przy <b>du</b> dodajemy tylko <span class="end">-t</span>.</p>
+     <div class="tbl-wrap"><table class="t conj"><tbody><tr data-say="ich heiße"><th>ich</th><td>heiß<span class="end">e</span></td></tr><tr data-say="du heißt"><th>du</th><td>heiß<span class="end">t</span></td></tr><tr data-say="er heißt"><th>er / sie / es</th><td>heiß<span class="end">t</span></td></tr></tbody></table></div>
+     <div class="warn">du heißt = er heißt — formy wyglądają tak samo.</div>`},
+   {k:'Wyjątek', t:'sein jest nieregularny', html:`<p>Czasownik <b>sein</b> (być) nie trzyma się reguły. Te trzy formy trzeba znać na pamięć:</p>
+     <div class="tbl-wrap"><table class="t conj"><tbody><tr data-say="ich bin"><th>ich</th><td><span class="verb">bin</span></td></tr><tr data-say="du bist"><th>du</th><td><span class="verb">bist</span></td></tr><tr data-say="er ist"><th>er / sie / es</th><td><span class="verb">ist</span></td></tr></tbody></table></div>
+     <p>${sayBtn('Ich bin Jonas.')} · ${sayBtn('Wer bist du?')} · ${sayBtn('Das ist Mia.')}</p>
+     <div class="note">Wierszyk: <b>bin – bist – ist</b>. Wiek też wyrażasz przez sein: <i>Ich <b>bin</b> 15 Jahre alt.</i> (dosł. „jestem 15 lat stary”).</div>`},
+   {k:'Sprawdź się', t:'Nowy czasownik: machen (robić)', html:`<p>Reguła działa dla każdego regularnego czasownika. Zgadnij formę, potem kliknij kartę.</p>
+     <div class="flips"><button class="flip" data-reveal="mach<b class=end>e</b>" data-say="ich mache"><b>ich mach___</b><span>kliknij</span></button>
+     <button class="flip" data-reveal="mach<b class=end>st</b>" data-say="du machst"><b>du mach___</b><span>kliknij</span></button>
+     <button class="flip" data-reveal="mach<b class=end>t</b>" data-say="er macht"><b>er mach___</b><span>kliknij</span></button></div>
+     <p>${sayBtn('Was machst du?')} – Co robisz?</p>`, mount:flipWidget}
+  ]},
+ {id:'l3', title:'Zaimki: ich, du, er, sie, es', sub:'kto mówi i o kim', min:6,
+  gens:[[gPronPl,2],[gPronMatch,1],[gPronReplace,3],[gPronReplaceMC,2],[gPronFromVerb,3],[gTheory('l3'),1]],
+  slides:[
+   {k:'Tabela', t:'Pięć zaimków na start', html:`<div class="tbl-wrap"><table class="t"><thead><tr><th>Deutsch</th><th>Polski</th><th>Przykład</th></tr></thead><tbody>
+     <tr data-say="Ich heiße Mia."><td class="de">ich</td><td>ja</td><td>Ich heiße Mia.</td></tr>
+     <tr data-say="Wie heißt du?"><td class="de">du</td><td>ty</td><td>Wie heißt du?</td></tr>
+     <tr data-say="Er kommt aus Österreich."><td class="de">er</td><td>on</td><td>Er kommt aus Österreich.</td></tr>
+     <tr data-say="Sie kommt aus der Schweiz."><td class="de">sie</td><td>ona</td><td>Sie kommt aus der Schweiz.</td></tr>
+     <tr data-say="Es heißt Jonas."><td class="de">es</td><td>ono</td><td>Es heißt Jonas. <span class="muted">(das Baby)</span></td></tr></tbody></table></div>
+     <div class="note"><b>ich</b> piszemy małą literą (chyba że zaczyna zdanie). <b>sie</b> z małej = ona.</div>`},
+   {k:'Ważne', t:'Zaimek jest obowiązkowy', html:`<p>Po polsku często go pomijamy: „Mieszkam w Berlinie”. Po niemiecku <b>nie wolno</b> – forma czasownika nie wystarczy.</p>
+     <div class="cols"><div class="box"><h3 style="color:var(--bad)">Źle</h3><p class="de">Wohne in Berlin.</p></div><div class="box"><h3 style="color:var(--ok)">Dobrze</h3><p>${sayBtn('Ich wohne in Berlin.')}</p></div></div>`},
+   {k:'Zamiana', t:'Osoba → er / sie / es', html:`<p>Gdy mówisz o kimś drugi raz, zamieniasz imię na zaimek. Zgadnij, potem kliknij.</p>
+     <div class="flips">
+      <button class="flip" data-reveal="er"><b>Liam</b><span>kliknij</span></button>
+      <button class="flip" data-reveal="sie"><b>Emilia</b><span>kliknij</span></button>
+      <button class="flip" data-reveal="es"><b>das Baby</b><span>kliknij</span></button>
+      <button class="flip" data-reveal="es (!)"><b>das Mädchen</b><span>kliknij</span></button>
+      <button class="flip" data-reveal="sie"><b>Oma Elke</b><span>kliknij</span></button>
+      <button class="flip" data-reveal="er"><b>mein Papa</b><span>kliknij</span></button></div>
+     <div class="warn"><b>das Mädchen</b> (dziewczyna) jest gramatycznie nijakie – dlatego <b>es</b>, nie sie.</div>`, mount:flipWidget}
+  ]},
+ {id:'l4', title:'mein / dein i „Antons Freundin”', sub:'mój, twój · czyje to jest', min:7,
+  gens:[[gPossMC,3],[gPossType,3],[gGenMC,3],[gGenType,2],[gTheory('l4'),1]],
+  slides:[
+   {k:'mein / dein', t:'mein czy meine?', html:`<p><b>mein</b> = mój, <b>dein</b> = twój. Liczy się rodzaj rzeczownika <i>po niemiecku</i>:</p>
+     <div class="cols"><div class="box"><h3>der / das</h3><p class="de">mein · dein</p></div><div class="box"><h3>die</h3><p class="de">mein<span class="end">e</span> · dein<span class="end">e</span></p></div></div>
+     <p>Kliknij rzeczownik:</p><div class="possw"></div>`, mount:possWidget},
+   {k:'Przykłady', t:'Z podręcznika', html:`<div class="dialog">
+     <div class="bubble">${sayBtn('Wo wohnt dein Papa?')}<small>Gdzie mieszka twój tata?</small></div>
+     <div class="bubble r">${sayBtn('Mein Papa wohnt in Berlin.')}<small>Mój tata mieszka w Berlinie.</small></div>
+     <div class="bubble">${sayBtn('Wie heißt deine Mama?')}<small>Jak nazywa się twoja mama?</small></div>
+     <div class="bubble r">${sayBtn('Meine Mama heißt Laura.')}<small>Moja mama nazywa się Laura.</small></div></div>
+     <div class="warn">Pułapka: <b>das Profil</b> → <b>dein</b> Profil, a <b>die Handynummer</b> → <b>deine</b> Handynummer.</div>`},
+   {k:'Czyje?', t:'Imię + s', html:`<p>Przynależność do osoby: do imienia doklejasz <span class="end">-s</span> – <b>bez apostrofu</b> (inaczej niż w angielskim!).</p>
+     <div class="tbl-wrap"><table class="t"><tbody>
+      <tr data-say="Antons Freundin"><td class="de">Anton<span class="end">s</span> Freundin</td><td>dziewczyna Antona</td></tr>
+      <tr data-say="Elias' Freund"><td class="de">Elias<span class="end">'</span> Freund</td><td>chłopak Eli</td></tr>
+      <tr data-say="Thomas' Profil"><td class="de">Thomas<span class="end">'</span> Profil</td><td>profil Thomasa</td></tr></tbody></table></div>
+     <div class="note">Imię kończy się na <b>-s, -x, -z, -tz</b>? Zamiast -s stawiasz apostrof: <i>Elias' Mama, Max' Blog, Lorenz' Papa, Moritz' Freundin</i>.</div>
+     <div class="livein"><label for="gname"><b>Wpisz dowolne imię:</b></label><input id="gname" value="Max" autocomplete="off"><div class="liveout"></div></div>`, mount:genWidget}
+  ]},
+ {id:'l5', title:'in & aus + kraje', sub:'gdzie mieszkasz, skąd pochodzisz', min:7,
+  gens:[[gInAusMC,3],[gInAusType,2],[gCountryMC,3],[gCountryMatch,1],[gCountryType,1],[gAusDer,2],[gTheory('l5'),1]],
+  slides:[
+   {k:'Przyimki', t:'in = w, aus = z', html:`<div class="cols">
+     <div class="box"><h3>Gdzie? → in</h3><p>${sayBtn('Jan wohnt in Berlin.')}</p><p class="muted">Jan mieszka w Berlinie.</p></div>
+     <div class="box"><h3>Skąd? → aus</h3><p>${sayBtn('Justyna kommt aus Polen.')}</p><p class="muted">Justyna pochodzi z Polski.</p></div></div>
+     <div class="note">Para do zapamiętania: <b>wohnen in</b> · <b>kommen aus</b>. ${sayBtn('Ich komme aus Polen, aber ich wohne in Deutschland.')}</div>`},
+   {k:'Länder', t:'Kraje', html:`<p>Kliknij, żeby usłyszeć wymowę.</p><div class="tbl-wrap"><table class="t"><tbody>${COUNTRIES.map(c=>`<tr data-say="${esc(c.de)}"><td class="de">${c.de}</td><td>${c.pl}</td></tr>`).join('')}<tr data-say="Liechtenstein"><td class="de">Liechtenstein</td><td>Liechtenstein</td></tr></tbody></table></div>`},
+   {k:'Uwaga', t:'Kraje z rodzajnikiem', html:`<p>Większość krajów nie ma rodzajnika: <i>aus Polen, in Deutschland</i>. Kilka go ma – wtedy zmienia się forma:</p>
+     <div class="tbl-wrap"><table class="t"><tbody>
+      <tr data-say="Emilia kommt aus der Schweiz."><td class="de">die Schweiz</td><td>→ aus <span class="end">der</span> Schweiz</td></tr>
+      <tr data-say="aus der Türkei"><td class="de">die Türkei</td><td>→ aus <span class="end">der</span> Türkei</td></tr>
+      <tr data-say="aus der Ukraine"><td class="de">die Ukraine</td><td>→ aus <span class="end">der</span> Ukraine</td></tr>
+      <tr data-say="aus der Slowakei"><td class="de">die Slowakei</td><td>→ aus <span class="end">der</span> Slowakei</td></tr>
+      <tr data-say="aus den USA"><td class="de">die USA</td><td>→ aus <span class="end">den</span> USA</td></tr>
+      <tr data-say="aus den Niederlanden"><td class="de">die Niederlande</td><td>→ aus <span class="end">den</span> Niederlanden</td></tr></tbody></table></div>
+     <div class="note"><b>Holland</b> to w praktyce potoczna nazwa Niderlandów, ale formalnie to tylko dwie prowincje. Oficjalnie: <b>die Niederlande</b>.</div>`}
+  ]},
+ {id:'l6', title:'Szyk zdania i W-Fragen', sub:'czasownik na 2. miejscu · wer, was, wie, wo, woher', min:8,
+  gens:[[gOrder,4],[gWFrage,3],[gWType,1],[gWMatch,1],[gQAMatch,1],[gTheory('l6'),1]],
+  slides:[
+   {k:'Zdanie oznajmujące', t:'Czasownik zawsze na 2. miejscu', html:`<div class="tbl-wrap"><table class="t pos"><thead><tr><th>pozycja 1</th><th>pozycja 2</th><th>pozycja 3</th></tr></thead><tbody>
+      <tr data-say="Ich heiße Jan."><td class="p1">Ich</td><td class="p2">heiße</td><td class="p3">Jan.</td></tr>
+      <tr data-say="Mein Papa wohnt in Berlin."><td class="p1">Mein Papa</td><td class="p2">wohnt</td><td class="p3">in Berlin.</td></tr>
+      <tr data-say="Liam kommt aus Österreich."><td class="p1">Liam</td><td class="p2">kommt</td><td class="p3">aus Österreich.</td></tr></tbody></table></div>
+     <p><b>Podmiot</b> stoi na 1. miejscu, <span class="verb">orzeczenie</span> (czasownik) – zawsze na 2. Pozycja to „blok”, nie słowo: <i>Mein Papa</i> to jedna pozycja.</p>`},
+   {k:'Słówka pytające', t:'W-Fragen', html:`<div class="flips">${WWORDS.map(w=>`<button class="flip" data-reveal="${w[1]}" data-say="${w[0]}"><b>${cap(w[0])}</b><span>kliknij</span></button>`).join('')}</div>
+     <div class="warn"><b>Wo?</b> = gdzie → odpowiedź z <b>in</b>. <b>Woher?</b> = skąd → odpowiedź z <b>aus</b>. <br>Wo wohnst du? – In Berlin. · Woher kommst du? – Aus Polen.</div>`, mount:flipWidget},
+   {k:'Pytanie', t:'W-słówko · czasownik · podmiot', html:`<div class="tbl-wrap"><table class="t pos"><thead><tr><th>pozycja 1</th><th>pozycja 2</th><th>pozycja 3</th></tr></thead><tbody>
+      <tr data-say="Wie heißt du?"><td class="p1">Wie</td><td class="p2">heißt</td><td class="p3">du?</td></tr>
+      <tr data-say="Wo wohnt Sophie?"><td class="p1">Wo</td><td class="p2">wohnt</td><td class="p3">Sophie?</td></tr>
+      <tr data-say="Woher kommt Oma Elke?"><td class="p1">Woher</td><td class="p2">kommt</td><td class="p3">Oma Elke?</td></tr>
+      <tr data-say="Wer ist das?"><td class="p1">Wer</td><td class="p2">ist</td><td class="p3">das?</td></tr>
+      <tr data-say="Was ist das?"><td class="p1">Was</td><td class="p2">ist</td><td class="p3">das?</td></tr></tbody></table></div>
+     <div class="note">Na 1. miejscu słówko pytające, na 2. <span class="verb">czasownik</span>, na 3. podmiot. W quizie będziesz układać zdania z klocków.</div>`}
+  ]},
+ {id:'l7', title:'Rozmowa: samopoczucie, rodzina, online', sub:"Wie geht's? · Oma, Bro · Unterstrich · Wie bitte?", min:8,
+  gens:[[gSituation('l7'),4],[gFeelBest,2],[gSymbols,2],[V7.mc,3],[V7.match,2],[V7.type,1]],
+  slides:[
+   {k:'Wohlbefinden', t:"Wie geht's?", html:`<p>${sayBtn("Wie geht's?")} – Co słychać? Odpowiedź: <b>Es geht mir …</b> + słowo ze skali, albo samo słowo. Kliknij, by usłyszeć.</p>
+     <div class="scale">${FEEL.map(f=>`<button data-say="${f[0]}" style="background:color-mix(in srgb, var(${f[1]>=4?'--ok':f[1]>=3?'--gold':'--bad'}) ${f[1]>=5||f[1]<=1?22:12}%, var(--surface))"><span class="de">${f[0]}</span><span class="muted">${f[2]}</span></button>`).join('')}</div>`},
+   {k:'dir / Ihnen', t:'Do kolegi i do pani', html:`<div class="cols"><div class="box"><h3>Do kolegi</h3><p>${sayBtn('Wie geht es dir?')}</p><p>${sayBtn("Wie geht's?")}</p></div><div class="box"><h3>Do pani / pana</h3><p>${sayBtn('Wie geht es Ihnen?')}</p><p class="muted">Ihnen zawsze wielką literą.</p></div></div>`},
+   {k:'Familie und Freunde', t:'Rodzina i przyjaciele', html:`<div class="tbl-wrap"><table class="t"><tbody>${VOCAB.fam.map(v=>`<tr data-say="${esc(v[0])}"><td class="de">${v[0]}</td><td>${v[1]}</td></tr>`).join('')}</tbody></table></div>
+     <div class="note"><b>der Freund</b> to przyjaciel albo chłopak, <b>die Freundin</b> – przyjaciółka albo dziewczyna. Kontekst rozstrzyga.</div>`},
+   {k:'Online', t:'Numer, mail, profil', html:`<div class="tbl-wrap"><table class="t"><tbody>
+      <tr data-say="das at"><td class="mono">@</td><td class="de">das at</td><td>małpka („et”)</td></tr>
+      <tr data-say="der Punkt"><td class="mono">.</td><td class="de">der Punkt</td><td>kropka</td></tr>
+      <tr data-say="der Bindestrich"><td class="mono">-</td><td class="de">der Bindestrich</td><td>kreska</td></tr>
+      <tr data-say="der Unterstrich"><td class="mono">_</td><td class="de">der Unterstrich</td><td>podkreślenie</td></tr></tbody></table></div>
+     <p>${sayBtn('Wie ist deine Handynummer?')} · ${sayBtn('Wie ist dein Profil in den sozialen Medien?')}</p>
+     <div class="note"><span class="mono">marie_berlin</span> czytasz: <i>marie Unterstrich berlin</i>.</div>`},
+   {k:'Probleme', t:'Gdy coś nie gra', html:`<div class="tbl-wrap"><table class="t"><tbody>${VOCAB.probl.map(v=>`<tr data-say="${esc(v[0])}"><td class="de">${v[0]}</td><td>${v[1]}</td></tr>`).join('')}
+      <tr data-say="Keine Ahnung."><td class="de">Keine Ahnung.</td><td>Nie mam pojęcia.</td></tr>
+      <tr data-say="Ich frage einfach."><td class="de">Ich frage einfach.</td><td>Po prostu zapytam.</td></tr></tbody></table></div>
+     <div class="note">Bez słów: <b>äh</b> – gdy się wahasz, <b>puh</b> – westchnienie, ulga albo „ale ciężko”.</div>`}
+  ]},
+ {id:'l8', title:'Landeskunde: Niemcy, Austria, Szwajcaria', sub:'Moin · Grüß Gott · Grüezi · zabytki', min:6,
+  gens:[[gGreetPlace,3],[gSight,3],[gCityLand,1],[gSlang,2],[gMaja,2],[gTheory('l8'),1]],
+  slides:[
+   {k:'Regiony', t:'Jak się witają w różnych miejscach', html:`<div class="cols">${GREET.map(g=>`<button class="place" data-say="${esc(g.g)}" style="text-align:left"><span class="g">${g.g}</span><span>Willkommen in ${g.city}!</span><span class="muted">${g.pl}</span></button>`).join('')}</div>`},
+   {k:'Sehenswürdigkeiten', t:'Zabytki', html:`<div class="tbl-wrap"><table class="t"><tbody>${SIGHTS.map(s=>`<tr data-say="${esc(cap(s.de)+' ist in '+s.city+'.')}"><td class="de">${s.de}</td><td>${s.pl}</td><td>${s.city}</td></tr>`).join('')}</tbody></table></div>
+     <p>${sayBtn('Der Stephansdom ist in Wien, in Österreich.')}</p>`},
+   {k:'Czytanie', t:'Grüße aus Hamburg', html:`<div class="box"><p class="de" style="font-size:19px;line-height:1.5">${MAJA_TEXT}</p><p>${sayBtn(MAJA_TEXT,'Odsłuchaj')}</p></div>
+     <details><summary><b>Pokaż tłumaczenie</b></summary><p>Cześć! Moin! Witamy w Hamburgu. Nazywam się Maja. Pochodzę z Poznania, ale mieszkam w Niemczech. A to jest mega: Elbphilharmonie w Hamburgu. Cześć, trzymajcie się!</p></details>
+     <div class="note">Zwróć uwagę: <b>Ich komme aus</b> Poznań, <b>aber ich wohne in</b> Deutschland.</div>`},
+   {k:'Ciekawostki', t:'Fan, buziak, slang', html:`<div class="cols">
+     <div class="box"><h3>der Fan</h3><p>Dla dziewczyn i chłopaków: ${sayBtn('Ich bin Fan von Bayern München.')} ${sayBtn('Ich bin dein Fan!')}</p></div>
+     <div class="box"><h3>Gruß mit Kuss</h3><p>W Niemczech standard to <b>jeden</b> buziak: lekko policzkiem, a całus w powietrze.</p></div>
+     <div class="box"><h3>Młodzi mówią „cześć”</h3><p>${SLANG.hi.slice(0,4).map(x=>sayBtn(x)).join(' ')}</p></div>
+     <div class="box"><h3>… i „na razie”</h3><p>${SLANG.bye.slice(0,4).map(x=>sayBtn(x)).join(' ')}</p></div></div>`}
+  ]},
+ {id:'l9', title:'Liczby 1–20', sub:'eins, zwei, drei … zwanzig · wiek', min:6,
+  gens:[[gNumMC,4],[gNumMatch,2],[gNumMath,2],[gNumType,2],[gAge,2]],
+  slides:[
+   {k:'Zahlen', t:'0–12: na pamięć', html:`<p>Kliknij liczbę, żeby ją usłyszeć.</p><div class="numgrid">${NUMS.slice(0,13).map((w,i)=>`<button class="numc" data-say="${w}"><span class="mono">${i}</span><b>${w}</b></button>`).join('')}</div>
+     <div class="note">Zwróć uwagę na <b>elf</b> (11) i <b>zwölf</b> (12) – nie mają nic wspólnego z „zehn”.</div>`},
+   {k:'Zahlen', t:'13–19: liczba + zehn', html:`<p>Od 13 do 19 budujesz liczbę jak po polsku „trzy-naście”: <b>drei + zehn = dreizehn</b>.</p>
+     <div class="numgrid">${NUMS.slice(13,21).map((w,i)=>`<button class="numc" data-say="${w}"><span class="mono">${i+13}</span><b>${w}</b></button>`).join('')}</div>
+     <div class="warn">Dwie pułapki: <b>sechzehn</b> (16, bez „s”) i <b>siebzehn</b> (17, bez „en”). 20 = <b>zwanzig</b>.</div>`},
+   {k:'Wiek', t:'Wie alt bist du?', html:`<div class="dialog"><div class="bubble">${sayBtn('Wie alt bist du?')}<small>Ile masz lat?</small></div><div class="bubble r">${sayBtn('Ich bin vierzehn Jahre alt.')}<small>Mam czternaście lat.</small></div></div>
+     <div class="note">Wiek mówisz z czasownikiem <b>sein</b>: ich <b>bin</b> / du <b>bist</b> / er <b>ist</b> + liczba + <b>Jahre alt</b>.</div>`}
+  ]},
+ {id:'l10', title:'Wer ist das? Krótka notatka', sub:'odmiana sein · kto skąd pochodzi · notatka o sobie', min:8,
+  gens:[[gSeinMC,2],[gSeinType,2],[gNoteTF,3],[gNoteMC,3],[gNoteWrite,3]],
+  slides:[
+   {k:'sein', t:'Wer ist das?', html:`<div class="tbl-wrap"><table class="t conj"><tbody><tr data-say="ich bin"><th>ich</th><td><span class="verb">bin</span></td></tr><tr data-say="du bist"><th>du</th><td><span class="verb">bist</span></td></tr><tr data-say="er ist"><th>er / sie / es</th><td><span class="verb">ist</span></td></tr></tbody></table></div>
+     <div class="dialog"><div class="bubble">${sayBtn('Wer ist das?')}<small>Kto to jest?</small></div><div class="bubble r">${sayBtn('Das ist meine Freundin Mia.')}<small>To jest moja przyjaciółka Mia.</small></div><div class="bubble">${sayBtn('Woher kommt sie?')}<small>Skąd ona pochodzi?</small></div><div class="bubble r">${sayBtn('Sie kommt aus Polen.')}<small>Pochodzi z Polski.</small></div></div>`},
+   {k:'Notatka', t:'Pięć zdań o sobie', html:`<p>Krótka notatka ma zawsze te same części:</p>
+     <div class="tbl-wrap"><table class="t"><tbody>
+      <tr data-say="Ich heiße Lena."><td>imię</td><td class="de">Ich heiße Lena.</td></tr>
+      <tr data-say="Ich bin vierzehn Jahre alt."><td>wiek</td><td class="de">Ich bin vierzehn Jahre alt.</td></tr>
+      <tr data-say="Ich komme aus Polen."><td>skąd pochodzisz</td><td class="de">Ich komme aus Polen.</td></tr>
+      <tr data-say="Ich wohne in Berlin."><td>gdzie mieszkasz</td><td class="de">Ich wohne in Berlin.</td></tr>
+      <tr data-say="Meine Freundin heißt Mia."><td>przyjaciółka / przyjaciel</td><td class="de">Meine Freundin heißt Mia. / Mein Freund heißt Jan.</td></tr></tbody></table></div>
+     <div class="warn">die Freundin → <b>meine</b> Freundin · der Freund → <b>mein</b> Freund</div>`},
+   {k:'Twoja notatka', t:'Napisz notatkę o sobie', html:`<p>Wpisz swoje dane – notatka złoży się sama. Przepisz ją do zeszytu.</p>
+     <div class="formg">
+      <label>Imię<input id="n-name" value="Jan" autocomplete="off"></label>
+      <label>Wiek<select id="n-age">${NUMS.map((w,i)=>i?`<option value="${i}" ${i===15?'selected':''}>${i} – ${w}</option>`:'').join('')}</select></label>
+      <label>Skąd pochodzisz<select id="n-land">${NOTE_LANDS.map(l=>`<option ${l==='Polen'?'selected':''}>${l}</option>`).join('')}</select></label>
+      <label>Gdzie mieszkasz (miasto)<input id="n-city" value="Poznań" autocomplete="off"></label>
+      <label>Przyjaciel / przyjaciółka<select id="n-fg"><option value="m">Freund (przyjaciel)</option><option value="f">Freundin (przyjaciółka)</option></select></label>
+      <label>Imię przyjaciela<input id="n-fname" value="Paul" autocomplete="off"></label>
+     </div><div class="notecard" id="n-out" style="font-size:19px"></div><div id="n-say"></div>`, mount:noteWidget}
+  ]}
+];
+const ALL_GENS = LESSONS.flatMap(l=>l.gens);
+
+/* ================= slide widgets ================= */
+function hourWidget(el){
+  const r=$('#hour',el), out=$('.hourout',el);
+  const upd=()=>{ const h=+r.value; let g,n;
+    if(h<10){g='Guten Morgen!';n='rano, mniej więcej do 10:00';} else if(h<18){g='Guten Tag!';n='w ciągu dnia, od ok. 10:00';} else if(h<22){g='Guten Abend!';n='wieczorem';} else {g='Gute Nacht!';n='tylko na pożegnanie przed snem';}
+    out.innerHTML=`<span class="clock">${String(h).padStart(2,'0')}:00</span><button class="big-de" data-say="${g}">${g}</button><span class="muted">${n}</span>`; };
+  r.oninput=upd; upd();
+}
+function conjWidget(el){
+  const box=$('.conjw',el); let cur='wohnen';
+  const draw=()=>{ const V=VERBS[cur];
+    box.innerHTML=`<div class="chips">${Object.keys(VERBS).map(v=>`<button class="chip ${v===cur?'on':''}" data-v="${v}">${v}</button>`).join('')}</div>
+      <p class="muted" style="margin-top:10px">${cur} = ${V.pl}${V.irr?' · nieregularny':''}</p>
+      <div class="tbl-wrap"><table class="t conj"><tbody>${['ich','du','er / sie / es'].map((p,i)=>{const f=V.f[i]; const body=V.irr?`<span class="verb">${f}</span>`:`${V.stem}<span class="end">${f.slice(V.stem.length)}</span>`; return `<tr data-say="${p.split(' ')[0]} ${f}"><th>${p}</th><td>${body}</td></tr>`;}).join('')}</tbody></table></div>`;
+    $$('[data-v]',box).forEach(b=>b.onclick=()=>{cur=b.dataset.v; draw();}); };
+  draw();
+}
+function flipWidget(el){ $$('.flip',el).forEach(b=>b.addEventListener('click',()=>{ if(b.classList.contains('open')) return; b.classList.add('open'); $('span',b).innerHTML=b.dataset.reveal; })); }
+function possWidget(el){
+  const box=$('.possw',el); const list=NOUNS; let cur=list[0];
+  const draw=()=>{ const e=cur.g==='die'?'<span class="end">e</span>':'';
+    box.innerHTML=`<div class="chips">${list.map((n,i)=>`<button class="chip ${n===cur?'on':''}" data-i="${i}">${n.g} ${n.de}</button>`).join('')}</div>
+      <div class="cols" style="margin-top:12px"><div class="box"><span class="muted">mój / moja</span><span class="liveout" data-say="mein${cur.g==='die'?'e':''} ${cur.de}">mein${e} ${cur.de}</span></div><div class="box"><span class="muted">twój / twoja</span><span class="liveout" data-say="dein${cur.g==='die'?'e':''} ${cur.de}">dein${e} ${cur.de}</span></div></div>`;
+    $$('[data-i]',box).forEach(b=>b.onclick=()=>{cur=list[+b.dataset.i]; draw();}); };
+  draw();
+}
+function noteWidget(el){
+  const v=id=>$('#'+id,el).value.trim();
+  const upd=()=>{ const f=v('n-fg')==='f'; const age=NUMS[+v('n-age')];
+    const t=`Hallo! Ich heiße ${v('n-name')||'…'}. Ich bin ${age} Jahre alt. Ich komme aus ${v('n-land')}. Ich wohne in ${v('n-city')||'…'}. ${f?'Meine Freundin':'Mein Freund'} heißt ${v('n-fname')||'…'}. Tschüss!`;
+    $('#n-out',el).textContent=t; $('#n-say',el).innerHTML=sayBtn(t,'Odsłuchaj notatkę'); };
+  $$('input,select',el).forEach(x=>x.addEventListener('input',upd)); upd();
+}
+function genWidget(el){
+  const inp=$('#gname',el), out=$('.liveout',el);
+  const upd=()=>{ const n=inp.value.trim().replace(/[^A-Za-zÀ-žß\- ]/g,''); if(!n){out.textContent='';return;} const apo=/(s|x|z|tz|ß)$/.test(n);
+    out.innerHTML=`${esc(n)}<span class="end">${apo?"'":'s'}</span> Mama <span class="muted" style="font-size:15px;font-family:var(--f-body);font-weight:400">${apo?'– apostrof, bo kończy się na -s/-x/-z/-tz':'– dodajemy -s'}</span>`; };
+  inp.oninput=upd; upd();
+}
+
+/* ================= screens ================= */
+let keyHandler=null;
+document.addEventListener('keydown',e=>{ if(keyHandler && !e.metaKey && !e.ctrlKey && !e.altKey) keyHandler(e); });
+function go(html){ keyHandler=null; try{speechSynthesis.cancel();}catch(e){} app.innerHTML=html; window.scrollTo(0,0); }
+$('#homeBtn').onclick=()=>home();
+
+function starsHTML(n){ return `<span class="stars" aria-label="${n} z 3 gwiazdek">${[0,1,2].map(i=>i<n?'★':'<span class="off">★</span>').join('')}</span>`; }
+function starsFor(p){ return p>=90?3:p>=75?2:p>=60?1:0; }
+
+function home(){
+  const done=LESSONS.filter(l=>store.lessons[l.id]?.best>=60).length;
+  const next=LESSONS.find(l=>!(store.lessons[l.id]?.best>=60));
+  const totalMin=LESSONS.reduce((s,l)=>s+l.min,0)+8;
+  go(`<div class="hero">
+      <span class="kicker">Rozdział 1 · poziom A1</span>
+      <h1>Cały rozdział w <em>jedną godzinę</em></h1>
+      <p>${LESSONS.length} krótkich lekcji (z podręcznika i zeszytu): najpierw szybki tutorial, potem quiz. Na koniec test i tryb bez końca, który miesza wszystko, co już umiesz.</p>
+      <div class="bar" aria-label="Postęp"><i style="width:${done/LESSONS.length*100}%"></i></div>
+      <div class="row" style="justify-content:space-between"><span class="muted">${done} z ${LESSONS.length} lekcji zaliczonych · ok. ${totalMin} min</span></div>
+      <div class="row">
+        ${next?`<button class="btn primary" id="contBtn">${done?'Kontynuuj':'Zacznij'}: lekcja ${LESSONS.indexOf(next)+1}</button>`:`<button class="btn primary" id="testBtn2">Test końcowy</button>`}
+        <button class="btn" id="endBtn2">Tryb Endless</button>
+      </div>
+    </div>
+    <div class="sect-h"><h2>Plan na godzinę</h2><span class="muted" style="font-size:14px">kolejność ma znaczenie</span></div>
+    <div class="lessons">${LESSONS.map((l,i)=>{ const st=store.lessons[l.id]; const isDone=st?.best>=60; const isNext=l===next;
+      return `<button class="lrow ${isDone?'done':''} ${isNext?'next':''}" data-l="${i}"><span class="lnum">${isDone?'✓':i+1}</span><span style="min-width:0"><h3>${l.title}</h3><span class="lsub">${l.sub}</span></span><span class="lmeta">${st?starsHTML(st.stars)+'<br>'+st.best+'%':l.min+' min'}</span></button>`; }).join('')}
+      <button class="lrow ${store.testBest>=60?'done':''} ${!next?'next':''}" id="testBtn"><span class="lnum">${store.testBest>=60?'✓':'T'}</span><span><h3>Test końcowy</h3><span class="lsub">20 pytań ze wszystkich lekcji</span></span><span class="lmeta">${store.testBest?starsHTML(starsFor(store.testBest))+'<br>'+store.testBest+'%':'8 min'}</span></button>
+    </div>
+    <div class="sect-h"><h2>Ćwicz dalej</h2></div>
+    <div class="modes">
+      <button class="mode endless" id="endBtn"><span class="kicker" style="color:inherit;opacity:.7">Endless</span><h3>Bez końca</h3><p>3 życia, rosnąca trudność, błędy wracają. Ile wytrzymasz?</p><span class="big">Rekord: ${store.endlessBest}</span></button>
+      <button class="mode" id="cheatBtn"><span class="kicker">Ściąga</span><h3>Gramatyka na jednej stronie</h3><p>Odmiana, zaimki, mein/meine, -s, in/aus, szyk zdania.</p></button>
+    </div>
+    <p class="muted" style="font-size:14px;margin-top:24px">Wskazówka: kliknij niemiecki zwrot z ikoną głośnika, żeby go usłyszeć. W quizie: klawisze 1–4 wybierają odpowiedź, Enter zatwierdza.</p>`);
+  $$('[data-l]').forEach(b=>b.onclick=()=>lessonIntro(+b.dataset.l));
+  $('#contBtn') && ($('#contBtn').onclick=()=>lessonIntro(LESSONS.indexOf(next)));
+  $('#testBtn').onclick=startTest; $('#testBtn2') && ($('#testBtn2').onclick=startTest);
+  $('#endBtn').onclick=startEndless; $('#endBtn2').onclick=startEndless;
+  $('#cheatBtn').onclick=cheat;
+}
+
+function lessonIntro(li, si=0){
+  const L=LESSONS[li]; const s=L.slides[si]; const last=si===L.slides.length-1;
+  go(`<div class="slide-wrap">
+    <div class="crumbs"><button class="iconbtn" id="xBtn" aria-label="Zamknij">${ICON.close}</button><span>Lekcja ${li+1}</span><div class="dots">${L.slides.map((_,i)=>`<i class="${i<=si?'on':''}"></i>`).join('')}<i></i></div></div>
+    <article class="slide"><span class="kicker">${s.k}</span><h2>${s.t}</h2>${s.html}</article>
+    <div class="slide-nav">
+      <div class="row">${si>0?'<button class="btn" id="prevBtn">Wstecz</button>':''}<button class="btn ghost" id="skipBtn">Od razu do quizu</button></div>
+      <button class="btn primary" id="nextBtn">${last?'Zaczynam quiz':'Dalej'}</button>
+    </div></div>`);
+  s.mount && s.mount($('.slide'));
+  $('#xBtn').onclick=home;
+  $('#prevBtn') && ($('#prevBtn').onclick=()=>lessonIntro(li,si-1));
+  $('#skipBtn').onclick=()=>startLesson(li);
+  $('#nextBtn').onclick=()=> last ? startLesson(li) : lessonIntro(li,si+1);
+  keyHandler=e=>{ if(e.target.tagName==='INPUT') return; if(e.key==='ArrowRight'||e.key==='Enter'){ e.preventDefault(); $('#nextBtn').click(); } else if(e.key==='ArrowLeft' && si>0) lessonIntro(li,si-1); };
+}
+
+/* ================= quiz engine ================= */
+function pickGen(gens, maxLvl=9){
+  for(let k=0;k<30;k++){ const tot=gens.reduce((s,g)=>s+g[1],0); let r=Math.random()*tot; for(const g of gens){ r-=g[1]; if(r<=0){ const q=g[0](); if((q.lvl||1)<=maxLvl) return q; break; } } }
+  return gens[0][0]();
+}
+const qKey = q => [q.type,q.prompt,q.q,q.before,q.after,q.pre,q.answer,(q.answers||[]).join(),(q.pairs||[]).map(p=>p[0]).join()].join('|');
+function buildQueue(gens,n){ const out=[], seen=new Set(); let g=0; while(out.length<n && g<500){ g++; const q=pickGen(gens); const k=qKey(q); if(seen.has(k)) continue; seen.add(k); out.push(q);} return out; }
+
+function startLesson(li){ const L=LESSONS[li]; runQuiz({mode:'lesson', li, title:`Lekcja ${li+1}`, queue:buildQueue(L.gens,10)}); }
+function startTest(){
+  const q=[]; LESSONS.forEach(L=>q.push(...buildQueue(L.gens,2))); // 16 spread across lessons
+  q.push(...buildQueue(ALL_GENS.filter(g=>true),4));
+  runQuiz({mode:'test', title:'Test końcowy', queue:shuffle(q).slice(0,20)});
+}
+function startEndless(){ runQuiz({mode:'endless', title:'Endless'}); }
+
+function runQuiz(cfg){
+  const S={cfg, i:0, correct:0, total:0, mistakes:[], lives:3, score:0, streak:0, maxStreak:0, pending:[], recent:[]};
+  next(S);
+}
+function endlessNext(S){
+  const due=S.pending.findIndex(p=>p.at<=S.total);
+  if(due>=0){ const p=S.pending.splice(due,1)[0]; return p.q; }
+  const maxLvl = S.total<6 ? 1 : 2;
+  for(let k=0;k<40;k++){ const q=pickGen(ALL_GENS, maxLvl); const key=qKey(q); if(!S.recent.includes(key)){ S.recent.push(key); if(S.recent.length>15) S.recent.shift(); return q; } }
+  return pickGen(ALL_GENS);
+}
+function next(S){
+  let q;
+  if(S.cfg.mode==='endless'){ if(S.lives<=0) return results(S); q=endlessNext(S); }
+  else { if(S.i>=S.cfg.queue.length) return results(S); q=S.cfg.queue[S.i]; }
+  renderQ(S,q);
+}
+function topbar(S){
+  if(S.cfg.mode==='endless') return `<button class="iconbtn" id="xBtn" aria-label="Zakończ">${ICON.close}</button>
+    <span class="lives" aria-label="Życia: ${S.lives}">${[0,1,2].map(i=>`<span class="${i<S.lives?'':'lost'}">${ICON.heart}</span>`).join('')}</span>
+    <span style="flex:1"></span>${S.streak>=2?`<span class="streak">${ICON.flame}${S.streak}</span>`:''}<span class="score">${S.score}</span>`;
+  const n=S.cfg.queue.length;
+  return `<button class="iconbtn" id="xBtn" aria-label="Zamknij">${ICON.close}</button><div class="bar"><i style="width:${S.i/n*100}%"></i></div><span class="muted" style="font-variant-numeric:tabular-nums">${S.i+1}/${n}</span>`;
+}
+function renderQ(S,q){
+  S.q=q; S.done=false;
+  go(`<section class="quiz">
+    <div class="qtop">${topbar(S)}</div>
+    <div class="qcard"><div class="qtag">${q.tag}</div><p class="qprompt">${q.prompt}</p>${q.q?`<div class="qmain">${q.q}</div>`:''}<div class="qbody"></div></div>
+    <div class="fb" hidden></div>
+    <div class="qactions"></div></section>`);
+  $('#xBtn').onclick=()=>{ if(S.cfg.mode==='endless' && S.total>0) results(S); else home(); };
+  const body=$('.qbody'), act=$('.qactions');
+  if(q.type==='mc') renderMC(S,q,body);
+  else if(q.type==='type') renderType(S,q,body,act);
+  else if(q.type==='order') renderOrder(S,q,body,act);
+  else if(q.type==='match') renderMatch(S,q,body);
+}
+function renderMC(S,q,body){
+  const long=q.options.some(o=>o.length>18);
+  body.innerHTML=`<div class="opts ${long?'':'two'}">${q.options.map((o,i)=>`<button class="opt" data-i="${i}"><kbd>${i+1}</kbd><span>${esc(o)}</span></button>`).join('')}</div>`;
+  const pick=i=>{ if(S.done) return; const o=q.options[i]; const ok=o===q.answer;
+    $$('.opt',body).forEach((b,j)=>{ b.disabled=true; if(q.options[j]===q.answer) b.classList.add('ok'); else if(j===i) b.classList.add('bad'); });
+    finish(S, ok, esc(o)); };
+  $$('.opt',body).forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+  keyHandler=e=>{ const n=+e.key; if(n>=1 && n<=q.options.length){ e.preventDefault(); pick(n-1); } };
+}
+function umlautBar(input){
+  const bar=document.createElement('div'); bar.className='umls';
+  ['ä','ö','ü','ß',"'"].forEach(c=>{ const b=document.createElement('button'); b.type='button'; b.textContent=c; b.onclick=()=>{ const s=input.selectionStart??input.value.length; input.value=input.value.slice(0,s)+c+input.value.slice(input.selectionEnd??s); input.focus(); input.setSelectionRange(s+1,s+1); }; bar.appendChild(b); });
+  return bar;
+}
+function renderType(S,q,body,act){
+  let html='';
+  if(q.pre) html+=`<div class="hint" style="font-size:16px">${esc(q.pre)}</div>`;
+  if(q.free) html+=`<input class="typein" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Twoja odpowiedź" placeholder="po niemiecku…">`;
+  else html+=`<div class="gapline">${esc(q.before)}<input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Brakujące słowo">${esc(q.after)}</div>`;
+  if(q.hint) html+=`<div class="hint">Podpowiedź: ${q.hint}</div>`;
+  body.innerHTML=html; const inp=$('#ans',body); body.appendChild(umlautBar(inp));
+  act.innerHTML=`<button class="btn primary" id="chk">Sprawdź</button>`;
+  const check=()=>{ if(S.done) return; if(!inp.value.trim()){ inp.focus(); return; } const r=checkTyped(inp.value,q.answers); inp.disabled=true; inp.classList.add(r.ok?'ok':'bad'); act.innerHTML=''; finish(S,r.ok,esc(inp.value),r.note); };
+  $('#chk').onclick=check;
+  keyHandler=e=>{ if(e.key==='Enter'){ e.preventDefault(); check(); } };
+  setTimeout(()=>inp.focus({preventScroll:true}),30);
+}
+function renderOrder(S,q,body,act){
+  let bank=shuffle(q.tokens.map((t,i)=>({t,i})));
+  if(bank.map(x=>x.t).join(' ')===q.tokens.join(' ') && q.tokens.length>1) bank=bank.reverse();
+  const line=[];
+  body.innerHTML=`<div class="answer-line" aria-label="Twoje zdanie"></div><div class="bank"></div>`;
+  act.innerHTML=`<button class="btn" id="clr">Wyczyść</button><button class="btn primary" id="chk" disabled>Sprawdź</button>`;
+  const L=$('.answer-line',body), B=$('.bank',body);
+  const draw=()=>{
+    L.innerHTML=line.map((x,k)=>`<button class="tile" data-k="${k}">${esc(x.t)}</button>`).join('') + (line.length===q.tokens.length?`<span class="de" style="font-size:19px">${q.punct}</span>`:'');
+    B.innerHTML=bank.map((x,k)=>`<button class="tile ${line.includes(x)?'used':''}" data-b="${k}">${esc(x.t)}</button>`).join('');
+    $$('[data-k]',L).forEach(b=>b.onclick=()=>{ if(S.done) return; line.splice(+b.dataset.k,1); draw(); });
+    $$('[data-b]',B).forEach(b=>b.onclick=()=>{ if(S.done) return; const x=bank[+b.dataset.b]; if(!line.includes(x)){ line.push(x); draw(); } });
+    const c=$('#chk'); if(c) c.disabled=line.length!==q.tokens.length;
+  };
+  draw();
+  const check=()=>{ if(S.done||line.length!==q.tokens.length) return; const user=line.map(x=>x.t).join(' '); const ok=user===q.tokens.join(' '); L.classList.add(ok?'ok':'bad'); act.innerHTML=''; finish(S,ok,esc(user+q.punct)); };
+  $('#chk').onclick=check; $('#clr').onclick=()=>{ line.length=0; draw(); };
+  keyHandler=e=>{ if(e.key==='Enter'){ e.preventDefault(); check(); } else if(e.key==='Backspace' && line.length && !S.done){ line.pop(); draw(); } };
+}
+function renderMatch(S,q,body){
+  const left=shuffle(q.pairs.map((p,i)=>({t:p[0],i}))), right=shuffle(q.pairs.map((p,i)=>({t:p[1],i})));
+  let selL=null, selR=null, matched=0, errors=0;
+  body.innerHTML=`<div class="match"><div class="col">${left.map(x=>`<button class="mitem de" data-side="L" data-i="${x.i}" ${''}>${esc(x.t)}</button>`).join('')}</div><div class="col">${right.map(x=>`<button class="mitem ${q.rightDe?'de':''}" data-side="R" data-i="${x.i}">${esc(x.t)}</button>`).join('')}</div></div>`;
+  const tryPair=()=>{ if(!selL||!selR) return;
+    if(selL.dataset.i===selR.dataset.i){ [selL,selR].forEach(b=>{b.classList.remove('sel'); b.classList.add('done'); b.disabled=true;}); say(selL.textContent); matched++; }
+    else { errors++; const a=selL,b=selR; [a,b].forEach(x=>{x.classList.remove('sel'); x.classList.add('shake');}); setTimeout(()=>[a,b].forEach(x=>x.classList.remove('shake')),350); }
+    selL=selR=null;
+    if(matched===q.pairs.length) finish(S, errors===0, errors?`${errors} ${errors===1?'pomyłka':'pomyłki'}`:'' , errors?'Dopasowanie bez pomyłki daje punkt.':'');
+  };
+  $$('.mitem',body).forEach(b=>b.onclick=()=>{ if(S.done||b.disabled) return;
+    if(b.dataset.side==='L'){ selL&&selL.classList.remove('sel'); selL=b; } else { selR&&selR.classList.remove('sel'); selR=b; }
+    b.classList.add('sel'); tryPair(); });
+}
+const PRAISE=['Gut!','Super!','Prima!','Mega!','Sehr gut!','Richtig!'];
+function correctText(q){
+  if(q.type==='mc') return esc(q.answer);
+  if(q.type==='match') return q.pairs.map(p=>`${esc(p[0])} = ${esc(p[1])}`).join(' · ');
+  if(q.type==='order') return esc(q.show);
+  if(q.free) return esc(q.show);
+  return `${esc(q.pre? '' : '')}${esc(q.before)}<u>${esc(q.show)}</u>${esc(q.after)}`;
+}
+function finish(S, ok, userDisp, note=''){
+  if(S.done) return; S.done=true; const q=S.q; S.total++;
+  if(ok){ S.correct++; S.streak++; S.maxStreak=Math.max(S.maxStreak,S.streak); S.score += 10*(1+Math.floor(S.streak/5)); }
+  else { S.streak=0; S.mistakes.push({q,user:userDisp}); if(S.cfg.mode==='endless'){ S.lives--; S.pending.push({q, at:S.total+3+Math.floor(Math.random()*3)}); } }
+  if(S.cfg.mode==='endless'){ $('.qtop').innerHTML=topbar(S); $('#xBtn').onclick=()=>results(S); }
+  const fb=$('.fb'); fb.hidden=false; fb.className='fb '+(ok?'ok':'bad');
+  const showCorr = !ok || q.type==='type' || q.type==='order';
+  fb.innerHTML=`<h3>${ok?rnd(PRAISE):'Nie tym razem'}</h3>
+    ${showCorr?`<div class="corr">${ok?'':'Poprawnie: '}${correctText(q)}</div>`:''}
+    ${note?`<div class="exp">${note}</div>`:''}
+    ${q.explain?`<div class="exp">${q.explain}</div>`:''}
+    ${q.say?`<div>${sayBtn(q.say,'Posłuchaj')}</div>`:''}`;
+  if(ok && q.say) say(q.say);
+  const act=$('.qactions'); act.innerHTML=`<button class="btn primary" id="nxt">${S.cfg.mode==='endless'&&S.lives<=0?'Zobacz wynik':'Dalej'}</button>`;
+  const go2=()=>{ S.i++; next(S); };
+  $('#nxt').onclick=go2;
+  setTimeout(()=>{ keyHandler=e=>{ if(e.key==='Enter'){ e.preventDefault(); go2(); } }; $('#nxt')?.focus({preventScroll:true}); fb.scrollIntoView({block:'nearest',behavior:'smooth'}); },60);
+}
+function mistakeLine(m){
+  const q=m.q; let head = q.q ? q.q.replace(/<br>/g,' ') : q.prompt;
+  if(q.type==='type' && !q.free) head = esc(q.before)+'___'+esc(q.after);
+  if(q.type==='match') head='Dopasowanie';
+  return `<div class="m"><span class="muted">${q.tag}:</span> ${head}<br>→ <b>${correctText(q)}</b></div>`;
+}
+function results(S){
+  const mode=S.cfg.mode; let gained=S.correct*10; let html='';
+  if(mode==='endless'){
+    const best = S.score>store.endlessBest; store.endlessBest=Math.max(store.endlessBest,S.score); store.xp+=gained; save();
+    html=`<div class="res"><span class="kicker">Endless · koniec gry</span><div class="pct">${S.score}</div><p class="muted" style="margin:0">${best&&S.score>0?'Nowy rekord!':'Rekord: '+store.endlessBest}</p>
+      <div class="row" style="justify-content:center"><span class="pill">${S.correct}/${S.total} poprawnie</span><span class="pill">seria ${S.maxStreak}</span><span class="pill">+${gained} XP</span></div>
+      <div class="row" style="justify-content:center"><button class="btn primary" id="again">Jeszcze raz</button><button class="btn" id="menu">Menu</button></div></div>`;
+  } else {
+    const pct=Math.round(S.correct/S.total*100); const st=starsFor(pct);
+    if(mode==='lesson'){ const L=LESSONS[S.cfg.li]; const prev=store.lessons[L.id]||{best:0,stars:0}; store.lessons[L.id]={best:Math.max(prev.best,pct), stars:Math.max(prev.stars,st)}; }
+    else store.testBest=Math.max(store.testBest,pct);
+    store.xp+=gained; save();
+    const nextL = mode==='lesson' && S.cfg.li<LESSONS.length-1 ? S.cfg.li+1 : null;
+    html=`<div class="res"><span class="kicker">${S.cfg.title} · wynik</span><div class="pct">${pct}%</div>${starsHTML(st)}
+      <p class="muted" style="margin:0">${S.correct} z ${S.total} poprawnie · +${gained} XP${pct<60?' · zalicza od 60% — spróbuj jeszcze raz':''}</p>
+      <div class="row" style="justify-content:center">
+        ${pct>=60 && nextL!==null?`<button class="btn primary" id="nextL">Lekcja ${nextL+1}</button>`:''}
+        ${pct>=60 && mode==='lesson' && nextL===null?`<button class="btn primary" id="toTest">Test końcowy</button>`:''}
+        <button class="btn ${pct<60?'primary':''}" id="again">Powtórz quiz</button>
+        ${S.mistakes.length?`<button class="btn" id="fixBtn">Popraw błędy (${S.mistakes.length})</button>`:''}
+        <button class="btn" id="menu">Menu</button></div></div>`;
+    S.nextL=nextL;
+  }
+  if(S.mistakes.length) html+=`<div class="sect-h"><h2>Do powtórki</h2></div><div class="mist">${S.mistakes.map(mistakeLine).join('')}</div>`;
+  go(html);
+  $('#menu').onclick=home;
+  $('#again').onclick=()=> mode==='endless'?startEndless(): mode==='test'?startTest(): startLesson(S.cfg.li);
+  $('#nextL') && ($('#nextL').onclick=()=>lessonIntro(S.nextL));
+  $('#toTest') && ($('#toTest').onclick=startTest);
+  $('#fixBtn') && ($('#fixBtn').onclick=()=>runQuiz({mode:'review', title:'Poprawa błędów', queue:shuffle(S.mistakes.map(m=>m.q)), li:S.cfg.li}));
+  keyHandler=e=>{ if(e.key==='Enter'){ e.preventDefault(); ($('#nextL')||$('#toTest')||$('#again')).click(); } };
+}
+
+/* ================= cheat sheet ================= */
+function cheat(){
+  go(`<div class="cheat">
+   <div class="crumbs"><button class="iconbtn" id="xBtn" aria-label="Zamknij">${ICON.close}</button><span>Ściąga · Meine Grammatik</span></div>
+   <section class="slide"><span class="kicker">1 · Czasowniki</span><h2>Końcówki -e, -st, -t</h2>
+    <div class="tbl-wrap"><table class="t conj"><thead><tr><th></th><th>wohnen</th><th>kommen</th><th>fragen</th><th>heißen</th><th>sein</th></tr></thead><tbody>
+     ${['ich','du','er / sie / es'].map((p,i)=>`<tr><th>${p}</th>${['wohnen','kommen','fragen','heißen'].map(v=>`<td>${VERBS[v].stem}<span class="end">${VERBS[v].f[i].slice(VERBS[v].stem.length)}</span></td>`).join('')}<td><span class="verb">${VERBS.sein.f[i]}</span></td></tr>`).join('')}</tbody></table></div>
+    <p class="muted">heißen: du heißt (tylko -t). sein – na pamięć.</p></section>
+   <section class="slide"><span class="kicker">2 · Zaimki</span><h2>ich, du, er, sie, es</h2><p>ja, ty, on, ona, ono — zawsze obowiązkowe. Liam → er, Emilia → sie, das Baby / das Mädchen → es.</p></section>
+   <section class="slide"><span class="kicker">3 · Zaimki dzierżawcze</span><h2>mein / meine</h2><p>der, das → <b>mein / dein</b> · die → <b>mein<span class="end">e</span> / dein<span class="end">e</span></b></p><p>Mein Papa wohnt in Berlin. · Wie heißt deine Mama?</p></section>
+   <section class="slide"><span class="kicker">4 · Dopełniacz imion</span><h2>Antons Freundin</h2><p>Imię + <span class="end">s</span>, bez apostrofu. Na -s, -x, -z, -tz → apostrof: Elias' Mama, Max' Blog, Thomas' Profil.</p></section>
+   <section class="slide"><span class="kicker">5 · Przyimki</span><h2>in = w · aus = z</h2><p>Jan wohnt <b>in</b> Berlin. · Justyna kommt <b>aus</b> Polen. · aus <b>der</b> Schweiz / Türkei · aus <b>den</b> USA.</p></section>
+   <section class="slide"><span class="kicker">6 · Szyk zdania</span><h2>Czasownik na 2. miejscu</h2>
+    <div class="tbl-wrap"><table class="t pos"><tbody><tr><td class="p1">Ich</td><td class="p2">heiße</td><td class="p3">Jan.</td></tr><tr><td class="p1">Woher</td><td class="p2">kommt</td><td class="p3">Oma Elke?</td></tr></tbody></table></div>
+    <p>wer = kto · was = co · wie = jak · wo = gdzie · woher = skąd</p></section>
+  </div>`);
+  $('#xBtn').onclick=home;
+}
+
+updXP(); home();
+</script>
+</body>
+
+</html>
